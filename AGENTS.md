@@ -9,6 +9,7 @@
 - `assets/` 的 SVG 從 `../doodle-brand/` 複製，不要直接改。上線前先跑 `npm run brand:check`。
 - 要多用一個素材：從 `../doodle-brand/` 複製進來，在 `brand-assets.json` 加一筆（`sha256` 填 `"new"`），再跑 `npm run brand:accept`。
 - 每個給人開的頁面都要有連結分享用的 meta 標籤和 1200 × 630 預覽圖，寫法照 `../doodle-brand/美術規範.md` 第 09 節。
+- 組織團隊 `idea` 對這個倉庫有 **Maintain** 權限，可以直接推送，所以更要遵守：先開分支，再發 Pull Request，通過檢查才合併到 `main`。合併到 `main` 會直接更新線上。
 - 組織 `breaking-doodles` 的每個 GitHub 倉庫都要填 **About**：說明（格式「亂入中 Breaking Doodles — 名稱：一句說明」）、網址（有網站才填）和主題標籤（至少 `breaking-doodles`、`exhibition`）。新倉庫第一次推送時就一起設定，改名或換網址時也要更新。用 `gh repo edit` 設定。
 - 改了功能要一起更新 `README.md`。
 - 分工：Claude 規劃、審查與合併；codex 和 agy 寫程式並互相審查。
