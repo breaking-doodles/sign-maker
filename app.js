@@ -14,7 +14,11 @@ async function update() {
   const title = get("title").value.trim();
   const description = get("description").value.trim();
   const href = normalizeUrl(get("url").value);
-  const paper = document.querySelector("input:checked").value;
+  const paper = document.querySelector("input[name=paper]:checked").value;
+  const showMark = get("mark").checked;
+  const hint = showMark ? "列印前請先用手機掃一次" : "";
+  if (get("hint").textContent !== hint) get("hint").textContent = hint;
+  canvas.dataset.paper = paper;
   const { width, height } = papers[paper];
   get("size").textContent = paper + " · " + width + " × " + height + " px";
   page.textContent = "@page { size: " + paper + " portrait; margin: 0 }";
@@ -26,7 +30,7 @@ async function update() {
   let message = !title ? "請填寫作品名稱。" : !href ? "請填寫有效的 HTTP 或 HTTPS 網址。" : "";
   if (!message) {
     try {
-      message = await render(canvas, { action, title, description, href, paper }, current);
+      message = await render(canvas, { action, title, description, href, paper, showMark }, current);
     } catch {
       message = "無法產生桌牌，請重新整理頁面。";
     }
@@ -58,7 +62,7 @@ document.querySelector(".panel").addEventListener("input", update);
 get("print").onclick = () => window.print();
 get("download").onclick = () => {
   const link = document.createElement("a");
-  link.download = "亂入中桌牌-" + document.querySelector("input:checked").value + ".png";
+  link.download = "亂入中桌牌-" + document.querySelector("input[name=paper]:checked").value + ".png";
   canvas.toBlob(async blob => {
     if (!blob) {
       error.textContent = "下載失敗，請再試一次。";

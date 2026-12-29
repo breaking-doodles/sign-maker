@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMid slice">
+  <title>亂入中｜奔跑與塗鴉箭頭</title>
+  <defs>
+    <linearGradient id="wash" x2="0" y2="1">
+      <stop stop-color="#40c2c2" stop-opacity=".28"/>
+      <stop offset=".47" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path fill="#40c2c2" d="M5 1Q5 5 9 5Q5 5 5 9Q5 5 1 5Q5 5 5 1"/>
+    </pattern>
+    <path id="burst" d="M0-86 8-41 29-72 24-34 62-61 37-20 82-29 43-5 74 6 39 10 76 42 30 28 45 70 11 38 4 87-6 42-33 76-23 34-61 58-37 19-82 29-43 5-79-10-39-12-73-48-28-29-39-72-10-40Z"/>
+    <path id="plus" d="M-7 0H7M0-7V7"/>
+    <path id="shaft" d="M0-6H-48V-20L-72 0-48 20V6H0Z"/>
+  </defs>
+  <path fill="#fff" d="M0 0H1440V200H0Z"/>
+  <path fill="url(#wash)" opacity=".22" d="M0 0H1440V200H0Z"/>
+  <path fill="url(#wash)" d="M700 0H1440V200H960Z"/>
+  <path fill="url(#mesh)" opacity=".31" d="M760 0H1440V29L1190 9 892 54ZM732 200 993 158 1400 200Z"/>
+  <g fill="none" stroke="#40c2c2">
+    <g opacity=".12">
+      <circle cx="92" cy="68" r="124" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 18"/>
+      <circle cx="620" cy="12" r="96" stroke-dasharray="9 7"/>
+      <path d="M-12 177Q215 240 512 169T826 165" stroke-dasharray="4 4"/>
+    </g>
+    <circle cx="956" cy="37" r="110" stroke-dasharray="10 7" opacity=".56"/>
+    <circle cx="1232" cy="166" r="102" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 15" opacity=".29"/>
+    <circle cx="1155" cy="85" r="95" stroke="#ef3084" stroke-dasharray="2 5" opacity=".49"/>
+    <circle cx="1402" cy="31" r="84" opacity=".34"/>
+  </g>
+  <g stroke="#a7a9ac" stroke-width="1.6" fill="#f4f4f4">
+    <use href="#burst" transform="translate(866 160) rotate(8)" opacity=".72"/>
+    <use href="#burst" transform="translate(1184 45) scale(.7)" opacity=".58"/>
+    <use href="#burst" transform="translate(1430 201)" opacity=".35"/>
+    <!-- 連筆泡泡塗鴉 -->
+    <path fill="white" stroke-linejoin="round" d="M898 107C840 127 858 72 913 66C853 45 960 2 962 49C999-4 1039 10 1017 58C1077 2 1102 49 1080 80C1112 37 1178 53 1155 89C1222 63 1246 107 1183 129C1221 158 1127 205 1139 154C1110 201 1068 187 1080 141C1041 201 985 190 1002 148C927 217 913 162 947 135C883 172 861 144 898 107Z"/>
+    <path fill="none" d="M913 66Q955 73 918 99T915 69M962 49Q959 77 975 84M947 135Q980 102 941 116M1155 89Q1119 138 1171 104M1183 129Q1154 121 1139 154"/>
+    <g stroke-width="1">
+      <use href="#plus" x="925" y="46"/><use href="#plus" x="968" y="148"/>
+      <use href="#plus" x="1199" y="108"/><use href="#plus" x="787" y="80"/>
+    </g>
+  </g>
+  <g fill="#40c2c2">
+    <g class="arrow" id="arrow-1" transform="translate(849 30) rotate(-45) scale(.74)"><use href="#shaft"/></g>
+    <g class="arrow" id="arrow-2" transform="translate(938 149) rotate(-10) scale(2 .85)"><use href="#shaft"/></g>
+    <g class="arrow" id="arrow-3" transform="translate(1262 126) rotate(-45) scale(.62)"><use href="#shaft"/></g>
+    <g class="arrow" id="arrow-4" transform="translate(1300 41) scale(.45)"><use href="#shaft"/></g>
+  </g>
+  <path stroke="#ef3084" stroke-width="5" d="M936 142l3 14"/>
+  <!-- 直接沿用 logo-mark.svg -->
+  <g transform="translate(941 12) scale(.75)">
+    <g fill="#40c2c2" stroke="#ef3084" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="225" cy="47" r="35.9" /><path d="M168 97.4h86.2c7.5 0 12.5 5.5 12.5 12.6v9.7c0 7.1-5.2 12.5-12.5 12.5H168Z" /><path d="m125 119.6-29.2 27.1c-2.7 2.4-5 3.7-9.2 3.7l-57.8-1.1c-7.3 0-12.7 5.4-12.7 12.7v48.2c0 7.2 5.5 12.5 12.7 12.5h81.8c5 0 8.3-1.7 10.9-5.5l28.5-42.6Z" /><path d="M69.7 47.5h89.5c5.6 0 10.2 3.1 12 8.6l27.6 85.5 50.5 100.9c4.3 8.3-1.4 18.4-11 18.4h-48.4c-5.5 0-9.1-2.6-11.4-7l-48.3-91c-1.7-3.2-2.4-5.6-3.1-9.4l-12.6-63.4c-1.2-5.8-6.2-10.1-12.5-10.1H69.7c-7 0-12.4-5.5-12.4-12.5V60c0-7 5.5-12.5 12.4-12.5Z" /></g>
+  </g>
+</svg>

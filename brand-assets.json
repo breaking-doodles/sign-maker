@@ -74,5 +74,10 @@
     "brand": "templates/404/index.html",
     "sha256": "e8bd4adaf2bdf2d7255db6f97768eb1d11dde218c9576a213ed92a0181f2b984",
     "localSha256": "c2f9a982638074c7bc680c38ad93cda399e5c98346b402ffdfb4ee5bc75a7d1c"
+  },
+  {
+    "local": "assets/shapes/arrow-long.svg",
+    "brand": "assets/shapes/arrow-long.svg",
+    "sha256": "6983601546f1679ed34c2eff002c87162969a285e2dd92410416b6c47b33e983"
   }
 ]
