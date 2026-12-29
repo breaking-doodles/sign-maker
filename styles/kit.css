@@ -1,10 +1,13 @@
-/* 亂入中小工具共用樣式。原檔在 doodle-brand/kit/kit.css，不要直接改工具裡的複製檔；各自的版面寫在 tool.css。 */
+/* 亂入中小工具共用樣式，先載入 tokens.css。原檔在 doodle-brand/kit/kit.css，不要直接改工具裡的複製檔；各自的版面寫在 tool.css。 */
 :root {
   --heading: "Sarasa Mono TC", "Microsoft JhengHei", sans-serif;
   --body: "GenSekiGothic TW", "Microsoft JhengHei", sans-serif;
+  /* 小工具的 tokens.css 是精簡版，沒有這幾個；值和 doodle-brand/tokens/tokens.css 相同。 */
+  --white: #ffffff;
+  --pale-teal: #a4e0df;
   --teal-ink: #006f73;
   --muted: #595959;
-  --line: var(--grey);
+  --radius-md: 10px;
   --radius: 12px;
   --shadow: 5px 5px 0 var(--teal);
 }
@@ -14,102 +17,138 @@ body {
   margin: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  background: var(--mist);
+  background: linear-gradient(var(--white), var(--mist) 55%, var(--white));
   color: var(--charcoal);
   font: 400 16px/1.5 var(--body);
 }
-:focus-visible { outline: 3px solid var(--deep-teal); outline-offset: 3px; }
 
-/* 頁首：左邊品牌，右邊塗鴉闖進來。 */
+/* 頁首留白區才放線稿，窄版讓標題獨佔第二行。 */
 .kit-header {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-  min-height: 88px;
-  padding: 12px clamp(16px, 3vw, 44px);
-  background: white url(../assets/shapes/hero-banner.svg) right center / auto 200% no-repeat;
-  border-bottom: 1.5px solid var(--charcoal);
+  min-height: 96px;
+  padding: 12px clamp(24px, 3.5vw, 56px);
+  background: linear-gradient(var(--pale-teal), var(--white));
+  border-bottom: 2px solid var(--pink);
+}
+.kit-header::before, .kit-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 12px;
+  background: url(../assets/shapes/marker-pin.svg) top center / contain no-repeat,
+    linear-gradient(var(--pink) 0 0) center / 2px 100% no-repeat;
+}
+.kit-header::before { left: 1.2vw; top: 14px; }
+.kit-header::after {
+  content: "";
+  flex: 1 1 0;
+  align-self: stretch;
+  order: 1;
+  max-width: 620px;
+  margin: -12px 0 -12px auto;
+  background:
+    url(../assets/shapes/arrow-left.svg) right 8px bottom 14px / 30px no-repeat,
+    url(../assets/logo/wordmark-en.svg) right 44px center / 330px no-repeat,
+    url(../assets/raster/starburst-rough.webp) right 8px top 2px / 78px no-repeat,
+    url(../assets/raster/grain-circle.webp) right 330px top 6px / 76px no-repeat,
+    url(../assets/shapes/rings-cluster.svg) right 300px center / 290px no-repeat;
 }
 .kit-header img { display: block; width: auto; height: 42px; }
+.kit-header img[src$="arrow-long.svg"] { height: clamp(10px, 1.2vw, 18px); }
+.kit-header a { display: inline-flex; justify-content: center; min-width: 44px; align-items: center; min-height: 44px; }
 .kit-header .kit-back {
+  order: 2;
   margin-left: auto;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0 16px;
   border: 1.5px solid var(--charcoal);
-  border-radius: 999px;
-  background: white;
+  border-radius: var(--radius-bubble);
+  background: var(--white);
   color: inherit;
   font: 700 15px var(--body);
   text-decoration: none;
 }
-
-/* 大標題：右上角三道桃紅線，和儀表板同一個記號。 */
-.kit-title { position: relative; display: inline-block; margin: 0; font: 700 clamp(32px, 4vw, 48px)/1.15 var(--heading); }
-.kit-title::after {
-  content: "";
-  position: absolute;
-  left: calc(100% + 8px);
-  top: -6px;
-  width: 28px;
-  height: 28px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23e35097' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M4 13 7 3M11 17 21 7M14 23l11-2'/%3E%3C/svg%3E") center / contain no-repeat;
+.kit-back:hover { text-decoration: underline; }
+.kit-title {
+  display: inline-block;
+  margin: 0;
+  font: 700 clamp(32px, 4vw, 48px)/1.2 var(--heading);
+  overflow-wrap: anywhere;
 }
 .kit-lead { margin: 8px 0 0; color: var(--muted); }
 
-/* 面板和青色舞台：一頁只用一塊舞台，當作主角。 */
-.kit-panel { background: white; border: 1.5px solid var(--line); border-radius: var(--radius); }
+/* 桌牌與拼貼的章節標題加 kit-section，定位標沿左側對齊。 */
+.kit-section {
+  position: relative;
+  margin: 0;
+  padding-left: 22px;
+  font: 700 22px/1.4 var(--heading);
+}
+.kit-panel { background: var(--white); border: 1px solid var(--grey); border-radius: var(--radius); }
+
+/* 網點只提亮舞台底部，保留中央操作區。 */
 .kit-stage {
-  background: radial-gradient(circle, #ffffff5c 1.2px, transparent 1.7px) 0 0 / 16px 16px, var(--teal);
-  border-radius: var(--radius);
-}
-
-.kit-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 0 22px;
-  border: 2px solid var(--charcoal);
-  border-radius: var(--radius);
-  background: white;
   color: var(--charcoal);
-  font: 700 17px var(--body);
-  text-decoration: none;
-  cursor: pointer;
-  touch-action: manipulation;
+  border-radius: var(--radius);
+  background: url(../assets/shapes/halftone.svg) center bottom / 240px auto repeat-x,
+    linear-gradient(var(--pale-teal), var(--teal) 90%);
+  background-blend-mode: screen;
 }
-.kit-button.is-primary { background: var(--teal); box-shadow: 4px 4px 0 var(--charcoal); }
-.kit-stage .kit-button.is-primary { background: var(--charcoal); color: white; box-shadow: none; }
-.kit-button:enabled:hover, a.kit-button:hover { background: color-mix(in srgb, var(--teal) 22%, white); }
-.kit-button.is-primary:enabled:hover, a.kit-button.is-primary:hover { background: color-mix(in srgb, var(--teal) 80%, white); }
-.kit-stage .kit-button.is-primary:enabled:hover { background: #595959; }
-.kit-button:active { transform: translate(2px, 2px); box-shadow: none; }
-.kit-button:disabled { opacity: .5; cursor: not-allowed; }
+.kit-stage .kit-lead { color: inherit; }
 
-/* 選項：被選到的有淡青底和深青粗框，不只靠顏色。 */
-.kit-option {
+/* 合照與拼貼等待選檔時，在 kit-stage 內用 kit-empty 包住插圖、提示和按鈕。 */
+.kit-empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+  padding: clamp(24px, 5vw, 72px) 16px;
+  text-align: center;
+}
+.kit-button, .kit-option {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px;
-  padding: 0 14px;
-  border: 1.5px solid var(--line);
-  border-radius: 10px;
-  background: white;
+  min-width: 44px;
+  background: var(--white);
   color: var(--charcoal);
-  font: 700 16px var(--body);
   cursor: pointer;
   touch-action: manipulation;
+}
+.kit-button {
+  min-height: 52px;
+  padding: 0 22px;
+  border: 2px solid var(--charcoal);
+  border-radius: var(--radius);
+  font: 700 17px var(--body);
+  text-decoration: none;
+}
+.kit-button.is-primary { background: var(--teal); box-shadow: 4px 4px 0 var(--charcoal); }
+.kit-button:hover:not(:disabled) { background: var(--pale-teal); }
+.kit-stage .kit-button.is-primary { background: var(--charcoal); color: var(--white); box-shadow: none; }
+.kit-stage .kit-button.is-primary:hover:not(:disabled) { background: var(--muted); }
+.kit-button:active { transform: translate(2px, 2px); box-shadow: none; }
+.kit-button:disabled { opacity: .5; cursor: not-allowed; }
+.kit-option {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--grey);
+  border-radius: var(--radius-md);
+  font: 700 16px var(--body);
 }
 .kit-option:hover { border-color: var(--charcoal); }
 .kit-option[aria-pressed="true"], .kit-option:has(input:checked) {
   border-color: var(--teal-ink);
-  background: color-mix(in srgb, var(--teal) 20%, white);
+  background: color-mix(in srgb, var(--teal) 20%, var(--white));
   box-shadow: inset 0 0 0 1.5px var(--teal-ink);
 }
 .kit-label { font: 700 17px/1.4 var(--body); }
@@ -117,18 +156,42 @@ body {
   width: 100%;
   min-height: 50px;
   padding: 0 14px;
-  border: 1.5px solid #7f8584;
-  border-radius: 10px;
-  background: white;
+  border: 1.5px solid var(--muted);
+  border-radius: var(--radius-md);
+  background: var(--white);
   color: var(--charcoal);
   font: 400 17px var(--body);
 }
-.kit-footer { padding: 18px clamp(16px, 3vw, 44px); color: var(--muted); font-size: 14px; }
-
-@media (max-width: 600px) {
-  .kit-header { min-height: 68px; gap: 10px; background-size: auto 150%; }
+.kit-footer {
+  padding: 22px clamp(16px, 3vw, 44px) 16px;
+  background: linear-gradient(var(--pink) 0 0) left 5px / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--pink) 0 1px, transparent 1px 12px) top / 100% 11px no-repeat;
+  color: var(--muted);
+  font-size: 14px;
+}
+:focus-visible {
+  outline: 3px solid var(--charcoal);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--white) !important;
+}
+@media (max-width: 1024px) {
+  .kit-header::after { display: none; }
   .kit-header img { height: 32px; }
+}
+@media (max-width: 760px) {
+  .kit-header { min-height: 68px; gap: 10px; padding-right: 12px; }
+  .kit-header img { height: 28px; }
+  .kit-header::before { left: 5px; width: 10px; }
+  .kit-header .kit-back { padding: 0 10px; }
+  .kit-header .kit-title { order: 3; flex-basis: 100%; }
+  .kit-header img[src$="arrow-long.svg"] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .kit-button:active { transform: none; }
+}
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+  .kit-option:is([aria-pressed="true"], :has(input:checked)) { border: 3px double Highlight; }
+  .kit-footer { border-top: 1px solid CanvasText; }
 }
