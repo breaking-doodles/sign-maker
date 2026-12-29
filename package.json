@@ -1,0 +1,14 @@
+{
+  "name": "sign-maker",
+  "private": true,
+  "version": "1.0.0",
+  "description": "亂入中桌牌產生器",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/preview.mjs",
+    "test": "node --test tests/",
+    "brand:check": "node ../doodle-brand/tools/brand-check.mjs",
+    "brand:sync": "node ../doodle-brand/tools/brand-check.mjs --sync",
+    "brand:accept": "node ../doodle-brand/tools/brand-check.mjs --accept"
+  }
+}

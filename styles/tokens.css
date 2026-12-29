@@ -1,0 +1,15 @@
+:root {
+  --teal: #40c2c2;
+  --mist: #f6f8f7;
+  --charcoal: #414141;
+  --grey: #a7a9aa;
+  --pink: #e35097;
+  --deep-teal: #147f83;
+
+  /* 對話框兩端保持半圓，尾巴靠左。 */
+  --radius-bubble: 999px;
+  --bubble-border: 2px;
+  --bubble-tail-offset: 1rem;
+  --bubble-tail-width: 1.25rem;
+  --bubble-tail-height: 0.75rem;
+}

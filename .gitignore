@@ -1,0 +1,30 @@
+# 平行開發用的工作樹
+.worktrees/
+
+# 金鑰與個人設定：這個倉庫是公開的，絕對不要上傳
+.env
+.env.*
+*.key
+*.pem
+sources-keys.json
+.claude/settings.local.json
+
+# 部署時暫時打包的資料夾（GitHub Actions 會自己產生）
+_site/
+
+# 工具產生的暫存檔
+node_modules/
+__pycache__/
+*.pyc
+*.log
+
+# 編輯器與系統檔
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 自己截的預覽圖（要給人看的圖請放 docs/images/）
+/*.png
+/screenshots/

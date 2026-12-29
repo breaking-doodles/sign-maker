@@ -1,0 +1,72 @@
+# 推送 main 後：先檢查素材和測試，通過才部署到 GitHub Pages。
+# 每天早上（和手動執行時）：從 doodle-brand 同步素材與版面，有變就測試、提交並部署。
+name: 部署到 GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "27 1 * * *" # 台灣時間 09:27
+  workflow_dispatch:
+
+permissions:
+  contents: write # 提交同步的素材
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 檢查或同步共用素材（doodle-brand）
+        env:
+          BRAND_KEY: ${{ secrets.BRAND_DEPLOY_KEY }}
+          SYNC: ${{ github.event_name != 'push' && '--sync' || '' }}
+        run: |
+          # 用唯讀部署金鑰抓最新的 doodle-brand。推送時只檢查，不一致就不部署；
+          # 每天和手動執行時會自動複製新版。404 範本有變時不會自動套用，會失敗提醒。
+          if [ -z "$BRAND_KEY" ]; then
+            echo "::error::沒有設定 BRAND_DEPLOY_KEY"
+            exit 1
+          fi
+          eval "$(ssh-agent -s)" > /dev/null
+          printf '%s\n' "$BRAND_KEY" | ssh-add - 2> /dev/null
+          GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=accept-new" \
+            git clone -q --depth 1 git@github.com:breaking-doodles/doodle-brand.git "$RUNNER_TEMP/doodle-brand"
+          node "$RUNNER_TEMP/doodle-brand/tools/brand-check.mjs" --brand "$RUNNER_TEMP/doodle-brand" $SYNC
+      - name: 測試
+        run: npm test
+      - name: 有同步到新素材就提交
+        if: github.event_name != 'push'
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "素材都是最新的" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --cached --stat | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: 同步 doodle-brand 的素材與版面"
+          git push
+      - name: 只打包網站需要的檔案
+        run: |
+          mkdir _site
+          cp -r index.html 404.html robots.txt *.js styles assets fonts _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

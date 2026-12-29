@@ -1,0 +1,78 @@
+[
+  {
+    "local": "assets/logo/favicon.svg",
+    "brand": "assets/logo/favicon.svg",
+    "sha256": "4561fcf1ce8bfca636f61ffeced29e777c10fd4ba63ace9f466857df7a52fb60"
+  },
+  {
+    "local": "assets/logo/logo-mark.svg",
+    "brand": "assets/logo/logo-mark.svg",
+    "sha256": "0bbd79c373c81830470d45fb79c7152c5ca7a6b753dc16ca1c2c737a961f47f8"
+  },
+  {
+    "local": "assets/logo/wordmark-zh.svg",
+    "brand": "assets/logo/wordmark-zh.svg",
+    "sha256": "478125d42adbb356795d4e6c5166eddef34fdc5cb8a365760888c6b62e0d5101"
+  },
+  {
+    "local": "assets/shapes/ring-dotted-pink.svg",
+    "brand": "assets/shapes/ring-dotted-pink.svg",
+    "sha256": "5282a58ee68a1bc6f76143ca337af5550e1a7496a2502b6f3eaca017845825c8"
+  },
+  {
+    "local": "assets/shapes/starburst.svg",
+    "brand": "assets/shapes/starburst.svg",
+    "sha256": "d03dd3d85a53363b43b5d4bf8eaaf8d812e36c608689b32449f00208f6b914cc"
+  },
+  {
+    "local": "assets/mascots/bezier-sticker.svg",
+    "brand": "assets/mascots/bezier-sticker.svg",
+    "sha256": "f4e994fd8dc97906a4dacca749f529545638452283f255cff05a91e5c20d73c8"
+  },
+  {
+    "local": "assets/mascots/clipdrop-sticker.svg",
+    "brand": "assets/mascots/clipdrop-sticker.svg",
+    "sha256": "e34e86aa0092ae41749217aa1097cf32d87dbc749572861eb0bcab7e00fb559a"
+  },
+  {
+    "local": "assets/shapes/ring-beaded.svg",
+    "brand": "assets/shapes/ring-beaded.svg",
+    "sha256": "f0611563c753cd1e2a4c6f594f8a3eaf2e9bdbbb95a2ad37d05b2bce4ba05235"
+  },
+  {
+    "local": "assets/shapes/arrow-diagonal.svg",
+    "brand": "assets/shapes/arrow-diagonal.svg",
+    "sha256": "71e1959e95842e30a6a9e3a52b1da551ddf0b1b185de57d690acbc473ef4ac4e"
+  },
+  {
+    "local": "assets/shapes/halftone.svg",
+    "brand": "assets/shapes/halftone.svg",
+    "sha256": "b81ea1a0aa4f47bde2aa721a15558bf7320dced4fc3be3daa6c69c73f2ac77a9"
+  },
+  {
+    "local": "assets/shapes/cross.svg",
+    "brand": "assets/shapes/cross.svg",
+    "sha256": "5314e1c025cfb35382899a03935518433f0abc7ae9a975ba61c0117cc0ea644d"
+  },
+  {
+    "local": "assets/logo/wordmark-en.svg",
+    "brand": "assets/logo/wordmark-en.svg",
+    "sha256": "90ff025b797e85b66194259d0af2712417156092f8312293666ceed52b2f54cc"
+  },
+  {
+    "local": "assets/logo/lockup-en.svg",
+    "brand": "assets/logo/lockup-en.svg",
+    "sha256": "d566639021e14c96a511c25bc33531f0bd6df4b6eaca7a8a28bc169c49ed0cae"
+  },
+  {
+    "local": "assets/shapes/bubble.svg",
+    "brand": "assets/shapes/bubble.svg",
+    "sha256": "b87888f591b966e5d592f0a6dba4109a4b49f2b3f1a27ce10876cad7bb822485"
+  },
+  {
+    "local": "404.html",
+    "brand": "templates/404/index.html",
+    "sha256": "e8bd4adaf2bdf2d7255db6f97768eb1d11dde218c9576a213ed92a0181f2b984",
+    "localSha256": "c2f9a982638074c7bc680c38ad93cda399e5c98346b402ffdfb4ee5bc75a7d1c"
+  }
+]
