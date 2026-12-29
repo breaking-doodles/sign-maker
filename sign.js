@@ -73,12 +73,16 @@ function drawQR(ctx, href) {
   }
 }
 
-async function image(path) {
-  const img = new Image();
-  img.src = "assets/" + path + ".svg";
-  await img.decode();
-  return img;
+// Safari 對 SVG 呼叫 decode() 可能失敗，改等 onload。
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error("圖案載入失敗：" + src));
+    image.src = src;
+  });
 }
+const image = path => loadImage("assets/" + path + ".svg");
 
 const heading = '700 100px "Sarasa Mono TC", sans-serif';
 const body = '400 100px "GenSekiGothic TW", sans-serif';
@@ -88,7 +92,10 @@ export async function render(canvas, { action, title, description, href, paper }
   artwork ??= Promise.all([
     image("logo/wordmark-zh"), image("mascots/bezier-sticker"), image("mascots/clipdrop-sticker"),
     image("shapes/ring-dotted-pink"), image("shapes/starburst"),
-  ]);
+  ]).catch(error => {
+    artwork = null; // 網路恢復後，改一下欄位就能重試。
+    throw error;
+  });
   const [[logo, bezier, clipdrop, ring, star]] = await Promise.all([
     artwork, document.fonts.load(heading, action + title), document.fonts.load(body, description + href),
   ]);

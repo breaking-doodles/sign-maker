@@ -32,13 +32,14 @@ async function update() {
     }
   }
   if (!current()) return;
+  canvas.setAttribute("aria-busy", "false");
   if (message) {
     error.textContent = message;
     canvas.setAttribute("aria-label", message);
+    canvas.getContext("2d").resetTransform();
     canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
     return;
   }
-  canvas.setAttribute("aria-busy", "false");
   canvas.setAttribute("aria-label", title + "桌牌，掃碼前往 " + href);
   get("print").disabled = get("download").disabled = false;
 }

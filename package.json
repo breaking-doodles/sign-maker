@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "node tools/preview.mjs",
-    "test": "node --test tests/",
+    "test": "node --test",
     "brand:check": "node ../doodle-brand/tools/brand-check.mjs",
     "brand:sync": "node ../doodle-brand/tools/brand-check.mjs --sync",
     "brand:accept": "node ../doodle-brand/tools/brand-check.mjs --accept"
