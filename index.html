@@ -36,24 +36,24 @@
   <main class="tool">
     <section class="panel kit-panel" aria-label="桌牌設定">
       <fieldset>
-        <legend><span>01</span>文字</legend>
+        <legend class="kit-section"><span>01</span>文字</legend>
         <div class="presets" role="group" aria-label="快速帶入">
           快速帶入
           <button class="kit-option" id="wall">塗鴉牆</button>
           <button class="kit-option" id="photo">吉祥物合照</button>
         </div>
-        <label class="field" for="action">行動語<input class="kit-input" id="action" placeholder="掃我畫一張"></label>
-        <label class="field" for="title">作品名稱（必填）<input class="kit-input" id="title" required></label>
-        <label class="field" for="description">一句說明（選填）<input class="kit-input" id="description"></label>
+        <label class="field kit-label" for="action">行動語<input class="kit-input" id="action" placeholder="掃我畫一張"></label>
+        <label class="field kit-label" for="title">作品名稱（必填）<input class="kit-input" id="title" required></label>
+        <label class="field kit-label" for="description">一句說明（選填）<input class="kit-input" id="description"></label>
       </fieldset>
       <fieldset>
-        <legend><span>02</span>QR Code</legend>
-        <label class="field" for="url">網址（必填）<input class="kit-input" id="url" inputmode="url" spellcheck="false" placeholder="example.com" required></label>
+        <legend class="kit-section"><span>02</span>QR Code</legend>
+        <label class="field kit-label" for="url">網址（必填）<input class="kit-input" id="url" inputmode="url" spellcheck="false" placeholder="example.com" required></label>
         <label class="toggle" for="mark">QR Code 中間放 Logo<input id="mark" type="checkbox" role="switch" aria-describedby="hint"></label>
         <p id="hint" role="status"></p>
       </fieldset>
       <fieldset>
-        <legend><span>03</span>紙張尺寸</legend>
+        <legend class="kit-section"><span>03</span>紙張尺寸</legend>
         <div class="paper">
           <label class="kit-option"><input type="radio" name="paper" value="A4" checked>A4 <small>210 × 297 mm</small></label>
           <label class="kit-option"><input type="radio" name="paper" value="A5">A5 <small>148 × 210 mm</small></label>
@@ -64,6 +64,7 @@
     <section class="preview kit-stage" aria-label="即時預覽">
       <div class="info"><h2>即時預覽</h2><span id="size"></span></div>
       <canvas width="2480" height="3508" aria-label="桌牌預覽"></canvas>
+      <div class="kit-empty" aria-hidden="true">請依提示修正欄位，才能預覽桌牌。</div>
       <div class="actions">
         <button class="kit-button is-primary" id="print" disabled>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>列印

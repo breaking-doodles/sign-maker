@@ -1,30 +1,24 @@
 .tool {
   display: grid;
-  grid-template-columns: minmax(360px, 37%) minmax(0, 1fr);
-  gap: 24px;
-  padding: 20px clamp(16px, 3vw, 44px) 0;
+  grid-template-columns: minmax(360px, 34%) minmax(0, 1fr);
+  gap: 28px;
+  padding: 20px clamp(12px, 3.5vw, 56px) 32px;
   max-width: 1680px;
   margin: auto;
 }
-.kit-header .arrow { width: 8vw; height: auto; }
 .panel { padding: 22px clamp(16px, 2vw, 32px); }
 fieldset { min-width: 0; margin: 0; padding: 0; border: none; }
-fieldset + fieldset { margin-top: 18px; }
-legend {
-  width: 100%;
-  padding: 0 0 10px;
-  font: 700 24px/1.25 var(--heading);
-}
-legend span { margin-right: 12px; color: var(--teal-ink); }
-fieldset + fieldset legend { border-top: 1px solid var(--line); padding-top: 16px; }
+fieldset + fieldset { margin-top: 24px; }
+legend.kit-section { margin-bottom: 12px; }
+legend span { margin-right: 20px; }
 .presets, .paper, .actions { display: flex; gap: 10px; align-items: center; }
-.presets { flex-wrap: wrap; color: var(--muted); font-size: 14px; margin-bottom: 10px; }
-.kit-option { flex: 1; padding: 0 8px; }
-.presets button { min-width: max-content; min-height: 44px; color: var(--teal-ink); border-color: currentColor; }
+.presets { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+.kit-option { flex: 1; padding: 0 6px; }
+.presets button { color: var(--teal-ink); border-color: currentColor; }
 .presets button:hover { background: var(--mist); }
-.field { display: block; font-weight: 700; }
-.field + .field { margin-top: 10px; }
-.kit-input { margin-top: 4px; min-height: 46px; }
+.field { display: block; }
+.field + .field { margin-top: 12px; }
+.kit-input { margin-top: 5px; }
 .kit-input[aria-invalid=true] { border: 2px solid var(--pink); }
 .toggle {
   display: flex;
@@ -52,17 +46,47 @@ fieldset + fieldset legend { border-top: 1px solid var(--line); padding-top: 16p
 :is(#hint, .error):empty { margin: 0; }
 .paper input { accent-color: var(--teal-ink); margin: 0; width: 18px; height: 18px; }
 .paper small { font: 400 14px var(--body); }
+.kit-empty { display: none; }
+
 @media screen {
+  /* 讓錯誤提示取代空白紙張，保留原本的預覽高度。 */
+  .panel:has(.error:not(:empty)) + .preview:has(#print:disabled) {
+    &::before, &::after { display: none; }
+    canvas { visibility: hidden; }
+    .kit-empty {
+      display: grid;
+      grid-area: 2 / 1;
+      max-width: 20em;
+      font: 700 22px/1.5 var(--heading);
+      text-wrap: balance;
+    }
+  }
+  .preview::before, .preview::after {
+    content: "";
+    position: absolute;
+    inset: 64px 0 90px;
+    pointer-events: none;
+    z-index: -1;
+    opacity: .55;
+  }
+  .preview::before {
+    background: url(../assets/logo/wordmark-en.svg) left -130px top 6% / 560px auto no-repeat;
+  }
+  .preview::after {
+    background: url(../assets/shapes/rings-cluster.svg) right -100px bottom / 450px auto no-repeat;
+    filter: brightness(0) invert(1);
+  }
   .preview {
     position: sticky;
+    grid-template-columns: minmax(0, 1fr);
     top: 12px;
     align-self: start;
     display: grid;
     justify-items: center;
     align-items: center;
     grid-template-rows: auto 1fr auto;
-    gap: 20px;
-    min-height: max(540px, 100dvh - 128px);
+    gap: 18px;
+    min-height: max(540px, 100dvh - 136px);
     padding: 16px 24px 22px;
   }
   .info {
@@ -76,6 +100,7 @@ fieldset + fieldset legend { border-top: 1px solid var(--line); padding-top: 16p
   }
   h2 { margin: 0; font-size: 21px; }
   canvas {
+    grid-area: 2 / 1;
     --sheet: min(100%, max(260px, (100dvh - 302px) * .704));
     width: var(--sheet);
     min-width: 0;
@@ -87,36 +112,35 @@ fieldset + fieldset legend { border-top: 1px solid var(--line); padding-top: 16p
   canvas[data-paper=A5] { width: calc(var(--sheet) * .707); }
   .actions { width: min(100%, 460px); gap: 14px; }
   .actions button { flex: 1; padding: 0 8px; }
-  .actions :focus-visible { outline-color: var(--charcoal); }
-  svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .actions .kit-button:disabled {
+    opacity: 1;
+    background: var(--mist);
+    color: var(--muted);
+    border-color: var(--grey);
+  }
+  .actions svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 }
-@media (max-width: 1199px) {
-  .paper label { display: grid; grid-template-columns: auto auto; justify-items: center; gap: 2px 8px; padding: 6px; }
+@media screen and (max-width: 1260px) {
+  .paper label { display: grid; grid-template-columns: auto auto; gap: 2px 8px; padding: 6px; }
   .paper input { justify-self: end; }
   .paper small { grid-column: span 2; }
-  .kit-header { background-size: auto 130%; }
 }
 @media screen and (max-width: 820px) {
-  .tool { grid-template-columns: minmax(0, 1fr); max-width: 600px; gap: 16px; }
-  .preview { position: static; min-height: auto; padding: 16px; gap: 26px; }
-  canvas { --sheet: 96%; }
-  .kit-header { display: grid; grid-template-columns: auto auto 1fr; gap: 6px 14px; background-size: auto 70%; background-position: right -24px bottom; }
-  .kit-title { grid-area: 2 / 1 / auto / -1; justify-self: start; }
-  .kit-back { justify-self: end; }
-  .kit-header .arrow { display: none; }
-  .kit-header .kit-back { padding: 0 10px; }
+  .tool { grid-template-columns: minmax(0, 1fr); max-width: 620px; gap: 16px; padding-top: 16px; }
+  .preview { position: relative; top: auto; isolation: isolate; grid-row: 1; min-height: auto; padding: 16px; gap: 22px; }
+  .preview::before { background-size: 320px auto; }
+  .preview::after { background-size: 260px auto; }
+  canvas { --sheet: min(88%, 390px); }
   .actions { gap: 8px; }
   .actions button { gap: 6px; font-size: 16px; }
   #download { flex: 1.4; }
 }
-@media screen and (max-width: 420px) {
+@media screen and (max-width: 380px) {
   .presets { display: grid; grid-template-columns: 1fr 1.2fr; }
   .presets button { grid-row: 2; }
   .info { font-size: 14px; }
-  .kit-header { background-size: auto 58%; background-position: right -48px bottom; }
-}
-@media screen and (max-width: 360px) {
-  .kit-header { background-position: right -80px bottom; }
+  h2 { font-size: 18px; }
+  .error { text-wrap: balance; }
 }
 @media print {
   .kit-header, .panel, .info, .actions, .kit-footer { display: none; }

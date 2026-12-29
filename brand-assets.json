@@ -81,13 +81,33 @@
     "sha256": "6983601546f1679ed34c2eff002c87162969a285e2dd92410416b6c47b33e983"
   },
   {
-    "local": "assets/shapes/hero-banner.svg",
-    "brand": "assets/shapes/hero-banner.svg",
-    "sha256": "1fdb39f105a4c43f515a4069282f3c60c37a7259b8975c09d7b4bc4abd36e87e"
-  },
-  {
     "local": "styles/kit.css",
     "brand": "kit/kit.css",
-    "sha256": "d3af5e49781db56047450481cb8c1c8b17c124540e74e0eba29de787cca04fc8"
+    "sha256": "050c5610321a99b136fbf345c4cd96e1c2fd627aa4c6eb025d01d6ba6aa50e37"
+  },
+  {
+    "local": "assets/shapes/marker-pin.svg",
+    "brand": "assets/shapes/marker-pin.svg",
+    "sha256": "39b6bdb3cb9073605440661276d9de8ff4a157ec87ff43bd06f55da7e45b6ad9"
+  },
+  {
+    "local": "assets/shapes/arrow-left.svg",
+    "brand": "assets/shapes/arrow-left.svg",
+    "sha256": "20254d9cb71492de365e0e77f7e1dff754e767ad52cd955239ed93f097aab576"
+  },
+  {
+    "local": "assets/shapes/rings-cluster.svg",
+    "brand": "assets/shapes/rings-cluster.svg",
+    "sha256": "55891166c1d4fda6348127b530a1865d26a47de13a04ad889e3e6d3397931d3b"
+  },
+  {
+    "local": "assets/raster/grain-circle.webp",
+    "brand": "assets/raster/grain-circle.webp",
+    "sha256": "65f8815205e41e00ffbe2ff82eacba3415f46b7a41a3903fbdf7a51bc2d4574f"
+  },
+  {
+    "local": "assets/raster/starburst-rough.webp",
+    "brand": "assets/raster/starburst-rough.webp",
+    "sha256": "332b8d50db7de8fb3087f4a0677eecfde48278b990e25a67127a994e3b278547"
   }
 ]
