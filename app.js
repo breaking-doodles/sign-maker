@@ -1,10 +1,48 @@
-import { normalizeUrl, papers, render } from "./sign.js";
+import { normalizeUrl, qrMarks, qrColors } from "./qr.js";
+import { papers, render } from "./sign.js";
 
 const get = id => document.getElementById(id);
 const canvas = document.querySelector("canvas");
 const error = document.querySelector(".error");
 const page = document.createElement("style");
 document.head.append(page);
+
+function addOptions(group, options, initial) {
+  for (const [key, option] of Object.entries(options)) {
+    const label = document.createElement("label");
+    label.className = "kit-option";
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = group;
+    input.value = key;
+    input.checked = key === initial;
+    label.append(input);
+    if (option.src) {
+      const icon = new Image();
+      icon.alt = "";
+      icon.src = option.src;
+      label.append(icon);
+    } else if (option.dark) {
+      const swatch = document.createElement("span");
+      swatch.style.background = option.dark;
+      swatch.style.borderColor = option.light;
+      label.append(swatch);
+    }
+    label.append(option.name);
+    if (option.mmWidth) {
+      const size = document.createElement("small");
+      size.textContent = dimensions(option);
+      label.append(size);
+    }
+    get(group).append(label);
+  }
+}
+
+const dimensions = p => `${p.mmWidth} × ${p.mmHeight} mm`;
+addOptions("paper", papers, "A4");
+addOptions("marks", { none: { name: "不放" }, ...qrMarks }, "none");
+addOptions("colors", qrColors, "black");
+const selected = group => document.querySelector("input[name=" + group + "]:checked").value;
 
 let revision = 0;
 async function update() {
@@ -14,14 +52,15 @@ async function update() {
   const title = get("title").value.trim();
   const description = get("description").value.trim();
   const href = normalizeUrl(get("url").value);
-  const paper = document.querySelector("input[name=paper]:checked").value;
-  const showMark = get("mark").checked;
-  const hint = showMark ? "列印前請先用手機掃一次" : "";
+  const paper = selected("paper");
+  const mark = qrMarks[selected("marks")];
+  const color = qrColors[selected("colors")];
+  const hint = mark || color !== qrColors.black ? "列印前請先用手機掃一次" : "";
   if (get("hint").textContent !== hint) get("hint").textContent = hint;
-  canvas.dataset.paper = paper;
-  const { width, height } = papers[paper];
-  get("size").textContent = paper + " · " + width + " × " + height + " px";
-  page.textContent = "@page { size: " + paper + " portrait; margin: 0 }";
+  const p = papers[paper];
+  canvas.style.setProperty("--ratio", p.mmWidth / papers.A4.mmWidth);
+  get("size").textContent = `${p.name} · ${dimensions(p)} · ${p.width} × ${p.height} px · ${p.dpi} dpi`;
+  page.textContent = `@page { size: ${p.mmWidth}mm ${p.mmHeight}mm; margin: 0 }`;
   get("print").disabled = get("download").disabled = true;
   canvas.setAttribute("aria-busy", "true");
   get("title").setAttribute("aria-invalid", !title);
@@ -30,7 +69,7 @@ async function update() {
   let message = !title ? "請填寫作品名稱。" : !href ? "請填寫有效的 HTTP 或 HTTPS 網址。" : "";
   if (!message) {
     try {
-      message = await render(canvas, { action, title, description, href, paper, showMark }, current);
+      message = await render(canvas, { action, title, description, href, paper, mark, color }, current);
     } catch {
       message = "無法產生桌牌，請重新整理頁面。";
     }
@@ -62,24 +101,36 @@ document.querySelector(".panel").addEventListener("input", update);
 get("print").onclick = () => window.print();
 get("download").onclick = () => {
   const link = document.createElement("a");
-  link.download = "亂入中桌牌-" + document.querySelector("input[name=paper]:checked").value + ".png";
+  const paper = selected("paper");
+  link.download = "亂入中桌牌-" + paper + ".png";
   canvas.toBlob(async blob => {
     if (!blob) {
       error.textContent = "下載失敗，請再試一次。";
       return;
     }
-    link.href = URL.createObjectURL(await printDensity(blob));
+    link.href = URL.createObjectURL(await printDensity(blob, papers[paper].dpi));
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
   });
 };
 get("wall").click();
 
-async function printDensity(blob) {
-  // Canvas 預設輸出 96 dpi。以固定的 pHYs 區塊（每公尺 11811 像素，含 CRC）標示 300 dpi。
-  const density = Uint8Array.of(
-    0, 0, 0, 9, 112, 72, 89, 115, 0, 0, 46, 35, 0, 0, 46, 35, 1, 120, 165, 63, 118
-  );
+async function printDensity(blob, dpi) {
+  // pHYs 以每公尺像素數標示兩軸解析度，CRC 涵蓋區塊名稱和資料。
+  const density = new Uint8Array(21);
+  const view = new DataView(density.buffer);
+  view.setUint32(0, 9);
+  view.setUint32(4, 0x70485973);
+  const ppm = Math.round(dpi / 0.0254);
+  view.setUint32(8, ppm);
+  view.setUint32(12, ppm);
+  density[16] = 1;
+  let crc = -1;
+  for (const byte of density.subarray(4, 17)) {
+    crc ^= byte;
+    for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+  }
+  view.setUint32(17, ~crc);
   const data = new DataView(await blob.arrayBuffer());
   let offset = 33;
   while (data.getUint32(offset + 4) !== 0x49444154) { // IDAT 前可能已有 pHYs，避免重複。

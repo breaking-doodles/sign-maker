@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="A4 / A5 300 dpi" src="https://img.shields.io/badge/Print-A4_%2F_A5_300_dpi-40c2c2?style=flat-square" />
+  <img alt="七種直式尺寸，250 或 300 dpi" src="https://img.shields.io/badge/Print-7_sizes_250_%2F_300_dpi-40c2c2?style=flat-square" />
   <img alt="Vanilla JS" src="https://img.shields.io/badge/Frontend-ES_Modules-40c2c2?style=flat-square&logo=javascript&logoColor=white" />
   <img alt="No build" src="https://img.shields.io/badge/Build-not_needed-e35097?style=flat-square" />
   <img alt="GitHub Pages" src="https://img.shields.io/badge/GitHub_Pages-auto_deploy-2088FF?style=flat-square&logo=githubactions&logoColor=white" />
@@ -39,9 +39,10 @@
 | 🪧 | **即時預覽** | 依序設定文字、QR Code 和紙張尺寸。桌機右側可預覽、列印或下載，手機先顯示預覽，再列出設定 |
 | ⚡ | **快速帶入** | 一鍵帶入塗鴉牆或吉祥物合照的內容，會蓋掉目前四個欄位 |
 | 🔳 | **QR Code** | 保留完整網址。桌牌上的網址太長時只印主機名稱 |
-| 🏃 | **QR Code 中間放 Logo** | 預設關閉。開啟後會提高容錯等級，列印前請先用手機掃一次 |
-| 🖨️ | **列印** | A4 或 A5 直式，剛好一頁 |
-| 💾 | **下載 PNG** | 300 dpi，A4 為 2480 × 3508，A5 為 1748 × 2480 像素 |
+| 🏃 | **中間圖案** | 預設不放。選 Logo、Bezier 或 Clipdrop 會提高容錯等級，列印前請先用手機掃一次 |
+| 🎨 | **配色** | 黑（預設）、炭灰、墨青、深青、粉紅、主青底。不用黑色時，列印前請先用手機掃一次 |
+| 🖨️ | **列印** | 七種直式尺寸，預設 A4，剛好一頁 |
+| 💾 | **下載 PNG** | A3 用 250 dpi，其餘用 300 dpi。A4 為 2480 × 3508，A5 為 1748 × 2480 像素 |
 | 📏 | **字數提醒** | 文字太長會先縮小或換行，還是放不下才提示縮短 |
 
 > [!IMPORTANT]
@@ -53,7 +54,7 @@
 flowchart LR
   A[輸入作品資訊] --> B[檢查網址與字數]
   B --> C[畫出桌牌與 QR Code]
-  C --> D[列印 A4 或 A5]
+  C --> D[列印直式桌牌]
   C --> E[下載 PNG]
 ```
 
@@ -76,9 +77,10 @@ npm test     # 執行檢查
 
 ```text
 sign-maker/
-├── sign.js              # ★ 版面、尺寸、斷行與 QR Code
+├── sign.js              # ★ 版面、尺寸、斷行與 QR Code 定位
 ├── app.js               # ★ 快速帶入、提示、列印與下載
-├── qrcode.js            # QR Code 程式（MIT 授權）
+├── qr.js                # 網址整理、QR 配色、圖案與繪製（從 doodle-brand/kit 複製）
+├── qrcode.js            # QR 編碼（從 doodle-brand/kit 複製，MIT 授權）
 ├── index.html           # 頁面，含連結分享用的 meta 標籤
 ├── 404.html             # 找不到頁面
 ├── styles/              # 樣式；色票在 tokens.css，字體在 fonts.css
@@ -89,7 +91,7 @@ sign-maker/
 └── docs/SPEC.md         # 規格
 ```
 
-版面以 A4 像素定位，A5 等比例縮放。
+支援 A3、B4（JIS）、A4、B5（JIS）、A5、A6 和 4×6 相紙（102 × 152 mm）。版面以 A4 像素定位，依紙寬等比例縮放，垂直置中，多出的高度補青底。
 
 ---
 
