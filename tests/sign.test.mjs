@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normalizeUrl, papers, fitText, qrLayout } from "../sign.js";
+import { normalizeUrl, papers, fitText, qrLayout, makeQR, markLayout } from "../sign.js";
 
 test("補上 HTTPS、保留通訊埠並編碼中文", () => {
   assert.equal(normalizeUrl(" example.com:8080/畫 "), "https://example.com:8080/%E7%95%AB");
@@ -33,6 +33,30 @@ test("兩種紙張皆保留四格白邊，A4 黑格區寬至少 90 mm", () => {
       assert.equal(side, cell * (n + 8));
       assert.ok(side <= width * 1540 / 2480);
       if (width === 2480) assert.ok(cell * n * 25.4 / 300 >= 90);
+    }
+  }
+});
+
+test("預設及關閉 Logo 時用 M，開啟時用 H", () => {
+  const href = "https://demo.olt.qzz.io/";
+  assert.equal(makeQR(href).errorCorrectLevel, 0);
+  assert.equal(makeQR(href, false).errorCorrectLevel, 0);
+  assert.equal(makeQR(href, true).errorCorrectLevel, 2);
+});
+
+test("Logo 含底板不超過本體 22%，置中後避開三個定位角和分隔線", () => {
+  for (const { width } of Object.values(papers)) {
+    for (let count = 21; count <= 177; count += 4) {
+      const { cell } = qrLayout(width, count);
+      const body = count * cell;
+      const mark = markLayout(count, cell);
+      assert.ok(mark.width > 0 && mark.width <= body * 0.22);
+      for (const length of [mark.width, mark.height]) {
+        assert.ok((body - length) / 2 >= 8 * cell);
+      }
+      const logoHeight = mark.height - 2 * mark.padding;
+      assert.ok(Math.abs(logoHeight / 4 - mark.padding) < 1e-8);
+      assert.ok(Math.abs((mark.width - 2 * mark.padding) / logoHeight - 284 / 273) < 1e-8);
     }
   }
 });

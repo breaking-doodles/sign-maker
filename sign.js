@@ -52,10 +52,24 @@ export function qrLayout(width, count) {
   return { cell, side: cell * (count + 8) };
 }
 
-function drawQR(ctx, href) {
-  const qr = new QRCode(-1, 0);
+export function makeQR(href, showMark = false) {
+  const qr = new QRCode(-1, showMark ? 2 : 0);
   qr.addData(href);
   qr.make();
+  return qr;
+}
+
+export function markLayout(count, cell) {
+  // 以原始 SVG 的 viewBox 計算比例，避免瀏覽器替無尺寸的 SVG 套用預設大小。
+  const ratio = 284 / 273;
+  const width = Math.floor(count * cell * 0.22);
+  const logoHeight = width / (ratio + 0.5);
+  const padding = logoHeight / 4;
+  return { width, height: logoHeight + 2 * padding, padding };
+}
+
+function drawQR(ctx, href, mark) {
+  const qr = makeQR(href, !!mark);
   const count = qr.getModuleCount();
   const { width, height } = ctx.canvas;
   const { cell, side } = qrLayout(width, count);
@@ -70,6 +84,16 @@ function drawQR(ctx, href) {
     for (let col = 0; col < count; col++) {
       if (qr.isDark(row, col)) ctx.fillRect(x + (col + 4) * cell, y + (row + 4) * cell, cell, cell);
     }
+  }
+  if (mark) {
+    const { width: w, height: h, padding } = markLayout(count, cell);
+    const left = x + (side - w) / 2;
+    const top = y + (side - h) / 2;
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.roundRect(left, top, w, h, padding);
+    ctx.fill();
+    ctx.drawImage(mark, left + padding, top + padding, w - 2 * padding, h - 2 * padding);
   }
 }
 
@@ -88,7 +112,7 @@ const heading = '700 100px "Sarasa Mono TC", sans-serif';
 const body = '400 100px "GenSekiGothic TW", sans-serif';
 let artwork;
 
-export async function render(canvas, { action, title, description, href, paper }, current) {
+export async function render(canvas, { action, title, description, href, paper, showMark }, current) {
   artwork ??= Promise.all([
     image("logo/wordmark-zh"), image("mascots/bezier-sticker"), image("mascots/clipdrop-sticker"),
     image("shapes/ring-dotted-pink"), image("shapes/starburst"),
@@ -96,8 +120,9 @@ export async function render(canvas, { action, title, description, href, paper }
     artwork = null; // 網路恢復後，改一下欄位就能重試。
     throw error;
   });
-  const [[logo, bezier, clipdrop, ring, star]] = await Promise.all([
-    artwork, document.fonts.load(heading, action + title), document.fonts.load(body, description + href),
+  const [[logo, bezier, clipdrop, ring, star], mark] = await Promise.all([
+    artwork, showMark ? image("logo/logo-mark") : null,
+    document.fonts.load(heading, action + title), document.fonts.load(body, description + href),
   ]);
   if (!current()) return;
 
@@ -151,7 +176,7 @@ export async function render(canvas, { action, title, description, href, paper }
   write(note, 1365, body);
   write(link, 3130, body);
   try {
-    drawQR(ctx, href);
+    drawQR(ctx, href, mark);
   } catch {
     return "網址太長，請縮短後再試。";
   }
