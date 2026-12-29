@@ -1,25 +1,20 @@
-import QRCode from "./qrcode.js";
+import { drawQR, loadImage, makeQR } from "./qr.js";
+
+function paper(name, mmWidth, mmHeight, dpi = 300) {
+  const px = mm => Math.round(mm / 25.4 * dpi);
+  return { name, mmWidth, mmHeight, dpi, width: px(mmWidth), height: px(mmHeight) };
+}
 
 export const papers = {
-  A4: { width: 2480, height: 3508 },
-  A5: { width: 1748, height: 2480 },
+  // iPhone 畫布上限為 16,777,216 像素，A3 降到 250 dpi。
+  A3: paper("A3", 297, 420, 250),
+  B4: paper("B4（JIS）", 257, 364),
+  A4: paper("A4", 210, 297),
+  B5: paper("B5（JIS）", 182, 257),
+  A5: paper("A5", 148, 210),
+  A6: paper("A6", 105, 148),
+  "4x6": paper("4×6 相紙", 102, 152),
 };
-
-export function normalizeUrl(input) {
-  let value = input.trim();
-  if (!value || /[\s\\]/.test(value)) return null;
-  if (!/^https?:\/\//i.test(value)) {
-    if (/^[a-z][\w+.-]*:/i.test(value) && !/^(localhost|[^/:]+\.[^/:]+):\d+(?:[/?#]|$)/i.test(value)) return null;
-    value = "https://" + value;
-  }
-  if (!/^https?:\/\/[^/?#]/i.test(value)) return null;
-  try {
-    const url = new URL(value);
-    return url.username || url.password || url.hostname.includes("..") ? null : url.href;
-  } catch {
-    return null;
-  }
-}
 
 export function fitText(text, measure, width, max, min, wrap = false) {
   function fit(lines, limit) {
@@ -48,71 +43,18 @@ export function fitText(text, measure, width, max, min, wrap = false) {
 }
 
 export function qrLayout(width, count) {
-  const cell = Math.floor(1540 * width / 2480 / (count + 8));
+  // 讓 4×6 相紙的 21 格 QR 每格至少 26 像素，本體才有 45 mm。
+  const cell = Math.floor(1552 * width / 2480 / (count + 8));
   return { cell, side: cell * (count + 8) };
 }
 
-export function makeQR(href, showMark = false) {
-  const qr = new QRCode(-1, showMark ? 2 : 0);
-  qr.addData(href);
-  qr.make();
-  return qr;
-}
-
-export function markLayout(count, cell) {
-  // 以原始 SVG 的 viewBox 計算比例，避免瀏覽器替無尺寸的 SVG 套用預設大小。
-  const ratio = 284 / 273;
-  const width = Math.floor(count * cell * 0.22);
-  const logoHeight = width / (ratio + 0.5);
-  const padding = logoHeight / 4;
-  return { width, height: logoHeight + 2 * padding, padding };
-}
-
-function drawQR(ctx, href, mark) {
-  const qr = makeQR(href, !!mark);
-  const count = qr.getModuleCount();
-  const { width, height } = ctx.canvas;
-  const { cell, side } = qrLayout(width, count);
-  const x = Math.round((width - side) / 2);
-  const y = Math.round(height / 2 + 470 * width / 2480 - side / 2);
-  // 直接用輸出像素畫方格，避免縮放造成模糊邊緣。
-  ctx.resetTransform();
-  ctx.fillStyle = "#fff";
-  ctx.fillRect(x, y, side, side);
-  ctx.fillStyle = "#1f1f1f";
-  for (let row = 0; row < count; row++) {
-    for (let col = 0; col < count; col++) {
-      if (qr.isDark(row, col)) ctx.fillRect(x + (col + 4) * cell, y + (row + 4) * cell, cell, cell);
-    }
-  }
-  if (mark) {
-    const { width: w, height: h, padding } = markLayout(count, cell);
-    const left = x + (side - w) / 2;
-    const top = y + (side - h) / 2;
-    ctx.fillStyle = "#fff";
-    ctx.beginPath();
-    ctx.roundRect(left, top, w, h, padding);
-    ctx.fill();
-    ctx.drawImage(mark, left + padding, top + padding, w - 2 * padding, h - 2 * padding);
-  }
-}
-
-// Safari 對 SVG 呼叫 decode() 可能失敗，改等 onload。
-function loadImage(src) {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error("圖案載入失敗：" + src));
-    image.src = src;
-  });
-}
 const image = path => loadImage("assets/" + path + ".svg");
 
 const heading = '700 100px "Sarasa Mono TC", sans-serif';
 const body = '400 100px "GenSekiGothic TW", sans-serif';
 let artwork;
 
-export async function render(canvas, { action, title, description, href, paper, showMark }, current) {
+export async function render(canvas, { action, title, description, href, paper, mark, color }, current) {
   artwork ??= Promise.all([
     image("logo/wordmark-zh"), image("mascots/bezier-sticker"), image("mascots/clipdrop-sticker"),
     image("shapes/ring-dotted-pink"), image("shapes/starburst"),
@@ -120,8 +62,8 @@ export async function render(canvas, { action, title, description, href, paper, 
     artwork = null; // 網路恢復後，改一下欄位就能重試。
     throw error;
   });
-  const [[logo, bezier, clipdrop, ring, star], mark] = await Promise.all([
-    artwork, showMark ? image("logo/logo-mark") : null,
+  const [[logo, bezier, clipdrop, ring, star], markImage] = await Promise.all([
+    artwork, mark ? loadImage(mark.src) : null,
     document.fonts.load(heading, action + title), document.fonts.load(body, description + href),
   ]);
   if (!current()) return;
@@ -176,7 +118,11 @@ export async function render(canvas, { action, title, description, href, paper, 
   write(note, 1365, body);
   write(link, 3130, body);
   try {
-    drawQR(ctx, href, mark);
+    const qr = makeQR(href, !!mark);
+    const { cell, side } = qrLayout(width, qr.getModuleCount());
+    const x = Math.round((width - side) / 2);
+    const y = Math.round(height / 2 + 470 * width / 2480 - side / 2);
+    drawQR(ctx, qr, { x, y, cell, color, mark: mark && { image: markImage, ratio: mark.ratio } });
   } catch {
     return "網址太長，請縮短後再試。";
   }

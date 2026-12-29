@@ -11,7 +11,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: none; }
 fieldset + fieldset { margin-top: 24px; }
 legend.kit-section { margin-bottom: 12px; }
 legend span { margin-right: 20px; }
-.presets, .paper, .actions { display: flex; gap: 10px; align-items: center; }
+.presets, .actions { display: flex; gap: 10px; align-items: center; }
 .presets { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
 .kit-option { flex: 1; padding: 0 6px; }
 .presets button { color: var(--teal-ink); border-color: currentColor; }
@@ -20,28 +20,17 @@ legend span { margin-right: 20px; }
 .field + .field { margin-top: 12px; }
 .kit-input { margin-top: 5px; }
 .kit-input[aria-invalid=true] { border: 2px solid var(--pink); }
-.toggle {
-  display: flex;
-  min-height: 44px;
-  margin-top: 8px;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
+.choices { margin-top: 12px; }
+.choices legend { margin-bottom: 5px; }
+.choices div, .paper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
-/* 圓點用背景畫，Firefox 的勾選框不支援 ::before。 */
-#mark {
-  appearance: none;
-  cursor: pointer;
-  width: 48px;
-  height: 28px;
-  margin: 0;
-  border-radius: 20px;
-  background: radial-gradient(circle at 14px 50%, white 10.5px, transparent 11px) var(--muted);
-}
-#mark:checked { background: radial-gradient(circle at 34px 50%, white 10.5px, transparent 11px) var(--teal-ink); }
-@media (forced-colors: active) {
-  #mark { appearance: auto; }
-}
+.choices label { gap: 5px; font-size: 14px; padding: 0 3px; }
+.choices input { margin: 0; accent-color: var(--teal-ink); }
+.choices img { width: 32px; height: 28px; object-fit: contain; }
+.choices span { width: 22px; height: 22px; border: 4px solid; border-radius: 5px; outline: 1px solid var(--grey); }
 :is(#hint, .error):not(:empty) { border-left: 4px solid var(--pink); padding-left: 10px; margin: 8px 0 0; font-weight: 700; }
 :is(#hint, .error):empty { margin: 0; }
 .paper input { accent-color: var(--teal-ink); margin: 0; width: 18px; height: 18px; }
@@ -102,14 +91,14 @@ legend span { margin-right: 20px; }
   canvas {
     grid-area: 2 / 1;
     --sheet: min(100%, max(260px, (100dvh - 302px) * .704));
-    width: var(--sheet);
+    width: calc(var(--sheet) * clamp(.6, var(--ratio), 1));
     min-width: 0;
     height: auto;
     background: white;
     outline: 7px solid white;
     box-shadow: 8px 16px 24px #41414166, 2px 7px 8px #41414180;
   }
-  canvas[data-paper=A5] { width: calc(var(--sheet) * .707); }
+  #size { text-wrap: balance; }
   .actions { width: min(100%, 460px); gap: 14px; }
   .actions button { flex: 1; padding: 0 8px; }
   .actions .kit-button:disabled {
@@ -120,8 +109,8 @@ legend span { margin-right: 20px; }
   }
   .actions svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 }
-@media screen and (max-width: 1260px) {
-  .paper label { display: grid; grid-template-columns: auto auto; gap: 2px 8px; padding: 6px; }
+@media screen {
+  .paper label { text-align: center; display: grid; grid-template-columns: auto auto; gap: 2px 8px; padding: 6px; }
   .paper input { justify-self: end; }
   .paper small { grid-column: span 2; }
 }

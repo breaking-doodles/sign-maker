@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normalizeUrl, papers, fitText, qrLayout, makeQR, markLayout } from "../sign.js";
+import { papers, fitText, qrLayout } from "../sign.js";
+import { normalizeUrl, makeQR, markLayout } from "../qr.js";
 
 test("補上 HTTPS、保留通訊埠並編碼中文", () => {
   assert.equal(normalizeUrl(" example.com:8080/畫 "), "https://example.com:8080/%E7%95%AB");
@@ -23,21 +24,46 @@ test("先縮字，中文名稱才換行，保留完整字元", () => {
   assert.equal(fit("畫".repeat(9)), null);
 });
 
-test("兩種紙張皆保留四格白邊，A4 黑格區寬至少 90 mm", () => {
-  assert.deepEqual(papers.A4, { width: 2480, height: 3508 });
-  assert.deepEqual(papers.A5, { width: 1748, height: 2480 });
-  for (const { width } of Object.values(papers)) {
+test("七種直式紙張的解析度和畫布大小", () => {
+  assert.equal(Object.keys(papers).length, 7);
+  for (const p of Object.values(papers)) {
+    assert.equal(p.dpi, p === papers.A3 ? 250 : 300);
+    assert.ok(p.width < p.height && p.width * p.height <= 16_777_216);
+    assert.equal(p.width, Math.round(p.mmWidth / 25.4 * p.dpi));
+    assert.equal(p.height, Math.round(p.mmHeight / 25.4 * p.dpi));
+  }
+  assert.deepEqual([papers.A4.width, papers.A4.height], [2480, 3508]);
+  assert.deepEqual([papers.A5.width, papers.A5.height], [1748, 2480]);
+});
+
+test("字標、文字與 QR 四格留白均離紙邊至少 8 mm", () => {
+  for (const p of Object.values(papers)) {
+    const { width, height, mmWidth, mmHeight } = p;
+    const scale = width / 2480;
+    const top = (height - 3508 * scale) / 2;
+    function safe(x, y, w, h) {
+      assert.ok(Math.min(x, width - x - w) * mmWidth / width >= 8, p.name);
+      assert.ok(Math.min(y, height - y - h) * mmHeight / height >= 8, p.name);
+    }
+    // A4 版面中心線上的字標、行動語、雙行名稱、說明與網址，取最大文字框。
+    for (const [y, w, h] of [[340, 630, 230], [700, 1900, 350], [1117, 1660, 108 * 2.15],
+                             [1365, 1870, 94], [3130, 1530, 56]]) {
+      safe((width - w * scale) / 2, top + (y - h / 2) * scale, w * scale, h * scale);
+    }
     for (let n = 21; n <= 177; n += 4) {
       const { cell, side } = qrLayout(width, n);
       assert.ok(Number.isInteger(cell) && cell > 0);
       assert.equal(side, cell * (n + 8));
-      assert.ok(side <= width * 1540 / 2480);
-      if (width === 2480) assert.ok(cell * n * 25.4 / 300 >= 90);
+      assert.ok(side <= width);
+      safe(Math.round((width - side) / 2), Math.round(height / 2 + 470 * scale - side / 2), side, side);
+      const body = cell * n * mmWidth / width;
+      if (p === papers.A4) assert.ok(body >= 90);
+      if (p === papers.A6 || p === papers["4x6"]) assert.ok(body >= 45);
     }
   }
 });
 
-test("預設及關閉 Logo 時用 M，開啟時用 H", () => {
+test("預設及不放圖案時用 M，放圖案時用 H", () => {
   const href = "https://demo.olt.qzz.io/";
   assert.equal(makeQR(href).errorCorrectLevel, 0);
   assert.equal(makeQR(href, false).errorCorrectLevel, 0);
