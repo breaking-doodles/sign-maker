@@ -81,7 +81,7 @@ test("Logo 含底板不超過本體 22%，置中後避開三個定位角和分�
         assert.ok((body - length) / 2 >= 8 * cell);
       }
       const logoHeight = mark.height - 2 * mark.padding;
-      assert.ok(Math.abs(logoHeight / 4 - mark.padding) < 1e-8);
+      assert.ok(Math.abs(logoHeight / 8 - mark.padding) < 1e-8);
       assert.ok(Math.abs((mark.width - 2 * mark.padding) / logoHeight - 284 / 273) < 1e-8);
     }
   }

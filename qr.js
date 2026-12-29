@@ -41,13 +41,13 @@ export function makeQR(href, hasMark = false) {
 
 export function markLayout(count, cell, ratio = qrMarks.logo.ratio) {
   const logoWidth = Math.floor(count * cell * 0.22);
-  // 四邊各留圖高的 1/4，底板寬高比為 (ratio + 0.5) / 1.5。
+  // 四邊各留圖高的 1/8，底板寬高比為 (ratio + 0.25) / 1.25。
   // 固定面積時，寬度隨寬高比的平方根增加。兩側各保留八格給定位角。
   const limit = (count - 16) * cell;
-  const scale = Math.sqrt((ratio + 0.5) / (qrMarks.logo.ratio + 0.5));
-  const width = Math.min(Math.floor(logoWidth * scale), limit, limit * (ratio + 0.5) / 1.5);
-  const imageHeight = width / (ratio + 0.5);
-  const padding = imageHeight / 4;
+  const scale = Math.sqrt((ratio + 0.25) / (qrMarks.logo.ratio + 0.25));
+  const width = Math.min(Math.floor(logoWidth * scale), limit, limit * (ratio + 0.25) / 1.25);
+  const imageHeight = width / (ratio + 0.25);
+  const padding = imageHeight / 8;
   return { width, height: imageHeight + 2 * padding, padding };
 }
 

@@ -98,7 +98,7 @@
   {
     "local": "qr.js",
     "brand": "kit/qr.js",
-    "sha256": "f281143c7409c8ba8f9463a0e4a2c26511043c0cf66aa1fa40f582d4c3b9d827"
+    "sha256": "be2fd74eba03863a2f81cfcd378a3d6708a22336c7bf50cc1555fe1a676aab54"
   },
   {
     "local": "qrcode.js",
