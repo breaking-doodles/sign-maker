@@ -32,7 +32,35 @@
       <h1>桌牌產生器</h1>
       <a class="back" href="/doodle-portal/">回入口網站</a>
     </header>
-    <main class="tool"></main>
+    <main class="tool">
+      <section class="panel" aria-label="桌牌設定">
+        <fieldset>
+          <legend>快速帶入</legend>
+          <div class="presets">
+            <button id="wall">塗鴉牆</button>
+            <button id="photo">吉祥物合照</button>
+          </div>
+        </fieldset>
+        <label class="field">行動語<input id="action" placeholder="掃我畫一張"></label>
+        <label class="field">作品名稱（必填）<input id="title" required></label>
+        <label class="field">一句說明（選填）<input id="description"></label>
+        <label class="field">網址（必填）<input id="url" inputmode="url" spellcheck="false" placeholder="example.com" required></label>
+        <fieldset class="paper">
+          <legend>紙張尺寸</legend>
+          <label><input type="radio" name="paper" value="A4" checked> A4</label>
+          <label><input type="radio" name="paper" value="A5"> A5</label>
+        </fieldset>
+        <p class="error" role="status"></p>
+        <div class="actions">
+          <button id="print" disabled>列印</button>
+          <button id="download" disabled>下載 PNG</button>
+        </div>
+      </section>
+      <section class="preview" aria-label="即時預覽">
+        <canvas width="2480" height="3508" aria-label="桌牌預覽"></canvas>
+        <p><span id="size"></span>　列印前請先掃碼確認網址。</p>
+      </section>
+    </main>
     <footer class="portal-footer">展覽「亂入中 Breaking Doodles」</footer>
   </div>
   <script type="module" src="app.js"></script>
