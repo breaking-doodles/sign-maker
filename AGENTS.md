@@ -13,3 +13,4 @@
 - 組織 `breaking-doodles` 的每個 GitHub 倉庫都要填 **About**：說明（格式「亂入中 Breaking Doodles — 名稱：一句說明」）、網址（有網站才填）和主題標籤（至少 `breaking-doodles`、`exhibition`）。新倉庫第一次推送時就一起設定，改名或換網址時也要更新。用 `gh repo edit` 設定。
 - 改了功能要一起更新 `README.md`。
 - 分工：Claude 規劃、審查與合併；codex 和 agy 寫程式並互相審查。
+- `styles/kit.css` 是從 `doodle-brand/kit/kit.css` 複製來的，不要直接改。只改本工具寫在 `styles/tool.css`；共用外觀去 `doodle-brand` 改，再執行 `npm run brand:sync`。
