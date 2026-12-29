@@ -79,5 +79,15 @@
     "local": "assets/shapes/arrow-long.svg",
     "brand": "assets/shapes/arrow-long.svg",
     "sha256": "6983601546f1679ed34c2eff002c87162969a285e2dd92410416b6c47b33e983"
+  },
+  {
+    "local": "assets/shapes/hero-banner.svg",
+    "brand": "assets/shapes/hero-banner.svg",
+    "sha256": "1fdb39f105a4c43f515a4069282f3c60c37a7259b8975c09d7b4bc4abd36e87e"
+  },
+  {
+    "local": "styles/kit.css",
+    "brand": "kit/kit.css",
+    "sha256": "d3af5e49781db56047450481cb8c1c8b17c124540e74e0eba29de787cca04fc8"
   }
 ]

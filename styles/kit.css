@@ -1,4 +1,4 @@
-/* 亂入中小工具共用樣式。四個工具的這個檔案要一模一樣，各自的版面寫在 tool.css。 */
+/* 亂入中小工具共用樣式。原檔在 doodle-brand/kit/kit.css，不要直接改工具裡的複製檔；各自的版面寫在 tool.css。 */
 :root {
   --heading: "Sarasa Mono TC", "Microsoft JhengHei", sans-serif;
   --body: "GenSekiGothic TW", "Microsoft JhengHei", sans-serif;
