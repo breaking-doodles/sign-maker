@@ -24,57 +24,92 @@ body {
   font: 400 16px/1.5 var(--body);
 }
 
-/* 頁首留白區才放線稿，窄版讓標題獨佔第二行。 */
+/* 頁首：左邊白底放 Logo，中間兩隻吉祥物，Clipdrop 的對話框喊出工具名稱，右邊箭頭路牌返回。 */
 .kit-header {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
-  min-height: 84px;
-  padding: 12px clamp(24px, 3.5vw, 56px);
-  background: var(--grain), linear-gradient(var(--pale-teal), var(--white) 62%);
-  border-bottom: 2px solid var(--pink);
+  gap: 0 28px;
+  min-height: 92px;
+  padding-right: clamp(24px, 3.5vw, 56px);
+  background: url(../assets/shapes/halftone.svg) center bottom / 240px auto repeat-x,
+    var(--grain),
+    linear-gradient(var(--pale-teal), var(--teal));
+  background-blend-mode: screen, normal, normal;
 }
-.kit-header::before, .kit-section::before {
+.kit-header img { display: block; flex: none; width: auto; }
+.kit-brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: stretch;
+  gap: 12px;
+  padding: 0 28px 0 clamp(24px, 3.5vw, 56px);
+  border-radius: 0 46px 46px 0;
+  background: var(--white);
+}
+.kit-brand img { height: 40px; }
+.kit-say { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.kit-say img { height: 60px; }
+.kit-say img:last-child { height: 70px; }
+.kit-say .kit-title {
+  position: relative;
+  margin-left: 12px;
+  padding: 8px 28px 9px;
+  border: 3px solid var(--charcoal);
+  border-radius: 46px;
+  background: var(--white);
+  font-size: clamp(26px, 2.5vw, 36px);
+}
+/* 尖角指向 Clipdrop，白色蓋掉外框做出開口。 */
+.kit-say .kit-title::before {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 12px;
-  background: url(../assets/shapes/marker-pin.svg) top center / contain no-repeat,
-    linear-gradient(var(--pink) 0 0) center / 2px 100% no-repeat;
+  top: calc(50% - 12px);
+  left: -19px;
+  width: 26px;
+  height: 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M26 1 2 15l24 8z' fill='%23fff'/%3E%3Cpath d='M20 4 2 15l19 6' fill='none' stroke='%23414141' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
-.kit-header::before { left: 1.2vw; top: 14px; }
+/* 淡淡的英文塗鴉只在寬螢幕出現，放不下就不放。 */
 .kit-header::after {
   content: "";
+  order: 1;
   flex: 1 1 0;
   align-self: stretch;
-  order: 1;
-  max-width: 620px;
-  margin: -12px 0 -12px auto;
-  background:
-    url(../assets/logo/lockup-en-arrows.svg) right 20px center / auto 78px no-repeat,
-    url(../assets/shapes/rings-cluster.svg) right 196px center / 230px no-repeat;
+  background: url(../assets/logo/lockup-en-arrows.svg) right center / auto 112px no-repeat;
+  opacity: .42;
 }
-.kit-header img { display: block; width: auto; height: 42px; }
-.kit-header img[src$="arrow-long.svg"] { height: clamp(10px, 1.2vw, 18px); }
-.kit-header a { display: inline-flex; justify-content: center; min-width: 44px; align-items: center; min-height: 44px; }
-.kit-header .kit-back {
+/* 返回鍵是箭頭路牌：青色頭、粉紅尾。--sign 是看得到的高度，可以按的範圍固定 44px。 */
+.kit-back {
+  --sign: 44px;
+  position: relative;
   order: 2;
   margin-left: auto;
   display: inline-flex;
+  flex: none;
   align-items: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1.5px solid var(--charcoal);
-  border-radius: var(--radius-bubble);
-  background: var(--white);
-  color: inherit;
+  height: 44px;
+  padding: 0 24px 0 31px;
+  background: linear-gradient(var(--white) 0 0) 22px center / calc(100% - 30px) calc(var(--sign) - 4px) no-repeat,
+    linear-gradient(var(--charcoal) 0 0) 22px center / calc(100% - 30px) var(--sign) no-repeat;
+  color: var(--charcoal);
   font: 700 15px var(--body);
   text-decoration: none;
+  white-space: nowrap;
 }
+.kit-back::before, .kit-back::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - var(--sign) / 2);
+  height: var(--sign);
+}
+.kit-back::before {
+  left: 0;
+  width: 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 44' preserveAspectRatio='none'%3E%3Cpath d='M24 1H20L2 22 20 43H24' fill='%2340c2c2' stroke='%23414141' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+.kit-back::after { right: 0; width: 10px; border: 2px solid var(--charcoal); background: var(--pink); }
 .kit-back:hover { text-decoration: underline; }
 .kit-title {
   display: inline-block;
@@ -90,6 +125,16 @@ body {
   margin: 0;
   padding-left: 22px;
   font: 700 22px/1.4 var(--heading);
+}
+.kit-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 12px;
+  background: url(../assets/shapes/marker-pin.svg) top center / contain no-repeat,
+    linear-gradient(var(--pink) 0 0) center / 2px 100% no-repeat;
 }
 .kit-panel { background: var(--white); border: 1px solid var(--grey); border-radius: var(--radius); }
 
@@ -181,17 +226,28 @@ body {
   outline-offset: 3px;
   box-shadow: 0 0 0 3px var(--white) !important;
 }
-@media (max-width: 1024px) {
+@media (max-width: 1279px) {
   .kit-header::after { display: none; }
-  .kit-header img { height: 32px; }
 }
+@media (max-width: 1024px) {
+  .kit-header { gap: 0 12px; }
+  .kit-brand { gap: 10px; padding: 0 18px 0 20px; }
+  .kit-brand img { height: 32px; }
+  .kit-say { gap: 10px; }
+  .kit-say img { height: 40px; }
+  .kit-say img:last-child { height: 46px; }
+  .kit-say .kit-title { padding: 8px 20px; font-size: 24px; }
+}
+/* 手機兩行：Logo 和返回鍵一行，吉祥物和標題一行。 */
 @media (max-width: 760px) {
-  .kit-header { min-height: 68px; gap: 4px 10px; padding-right: 12px; }
-  .kit-header img { height: 28px; }
-  .kit-header::before { left: 5px; width: 10px; }
-  .kit-header .kit-back { padding: 0 10px; }
-  .kit-header .kit-title { order: 3; flex-basis: 100%; }
-  .kit-header img[src$="arrow-long.svg"] { display: none; }
+  .kit-header { flex-wrap: wrap; gap: 0; min-height: 0; padding: 0 12px 6px 0; }
+  .kit-brand { height: 46px; gap: 8px; padding: 0 18px 0 14px; border-radius: 0 0 23px 0; }
+  .kit-brand img { height: 26px; }
+  .kit-back { --sign: 36px; padding: 0 20px 0 27px; }
+  .kit-say { order: 3; flex-basis: 100%; gap: 6px; padding: 3px 0 0 10px; }
+  .kit-say img { height: 36px; }
+  .kit-say img:last-child { height: 40px; }
+  .kit-say .kit-title { margin-left: 10px; padding: 3px 14px 4px; border-width: 2.5px; font-size: clamp(20px, 5.9vw, 23px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -201,4 +257,5 @@ body {
   :focus-visible { outline-color: Highlight; }
   .kit-option:is([aria-pressed="true"], :has(input:checked)) { border: 3px double Highlight; }
   .kit-footer { border-top: 1px solid CanvasText; }
+  .kit-back { border: 1px solid LinkText; }
 }
