@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { papers, fitText, qrLayout } from "../sign.js";
+import { papers, fitText, qrLayout, isSnackSign, snackBox } from "../sign.js";
 import { normalizeUrl, makeQR, markLayout } from "../qr.js";
 
 test("補上 HTTPS、保留通訊埠並編碼中文", () => {
@@ -61,6 +61,14 @@ test("字標、文字與 QR 四格留白均離紙邊至少 8 mm", () => {
       if (p === papers.A6 || p === papers["4x6"]) assert.ok(body >= 45);
     }
   }
+});
+
+test("只有「乖乖」會變成守護桌牌，零食包在面板內且不壓到文字", () => {
+  assert.ok(isSnackSign("乖乖") && isSnackSign(" 乖乖 "));
+  for (const title of ["", "乖", "乖乖牆", "塗鴉牆"]) assert.equal(isSnackSign(title), false, title);
+  const { x, y, width, height } = snackBox;
+  assert.equal(x + width / 2, 1240);
+  assert.ok(y > 1365 + 94 / 2 && y + height < 140 + 3228);
 });
 
 test("預設及不放圖案時用 M，放圖案時用 H", () => {

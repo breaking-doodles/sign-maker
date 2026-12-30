@@ -1,9 +1,11 @@
 import { normalizeUrl, qrMarks, qrColors } from "./qr.js";
-import { papers, render } from "./sign.js";
+import { isSnackSign, papers, render, snackText } from "./sign.js";
 
 const get = id => document.getElementById(id);
 const canvas = document.querySelector("canvas");
 const error = document.querySelector(".error");
+const tip = document.querySelector(".tip");
+const scanTip = tip.textContent;
 const page = document.createElement("style");
 document.head.append(page);
 
@@ -52,6 +54,7 @@ async function update() {
   const title = get("title").value.trim();
   const description = get("description").value.trim();
   const href = normalizeUrl(get("url").value);
+  const snack = isSnackSign(title);
   const paper = selected("paper");
   const mark = qrMarks[selected("marks")];
   const color = qrColors[selected("colors")];
@@ -62,9 +65,10 @@ async function update() {
   get("print").disabled = get("download").disabled = true;
   canvas.setAttribute("aria-busy", "true");
   get("title").setAttribute("aria-invalid", !title);
-  get("url").setAttribute("aria-invalid", !href);
+  get("url").setAttribute("aria-invalid", !snack && !href);
+  tip.textContent = snack ? "找到隱藏桌牌！放在機器旁，記得擺綠色的，不可以偷吃。" : scanTip;
   error.textContent = "";
-  let message = !title ? "請填寫作品名稱。" : !href ? "請填寫有效的 HTTP 或 HTTPS 網址。" : "";
+  let message = !title ? "請填寫作品名稱。" : !snack && !href ? "請填寫有效的 HTTP 或 HTTPS 網址。" : "";
   if (!message) {
     try {
       message = await render(canvas, { action, title, description, href, paper, mark, color }, current);
@@ -81,7 +85,7 @@ async function update() {
     canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
     return;
   }
-  canvas.setAttribute("aria-label", title + "桌牌，掃碼前往 " + href);
+  canvas.setAttribute("aria-label", snack ? `乖乖守護桌牌：${snackText.action}，${snackText.title}` : title + "桌牌，掃碼前往 " + href);
   get("print").disabled = get("download").disabled = false;
 }
 
