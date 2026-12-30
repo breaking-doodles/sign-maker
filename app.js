@@ -55,8 +55,6 @@ async function update() {
   const paper = selected("paper");
   const mark = qrMarks[selected("marks")];
   const color = qrColors[selected("colors")];
-  const hint = mark || color !== qrColors.black ? "列印前請先用手機掃一次" : "";
-  if (get("hint").textContent !== hint) get("hint").textContent = hint;
   const p = papers[paper];
   canvas.style.setProperty("--ratio", p.mmWidth / papers.A4.mmWidth);
   get("size").textContent = `${p.name} · ${dimensions(p)} · ${p.width} × ${p.height} px · ${p.dpi} dpi`;
