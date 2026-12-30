@@ -31,9 +31,9 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-  min-height: 96px;
+  min-height: 84px;
   padding: 12px clamp(24px, 3.5vw, 56px);
-  background: var(--grain), linear-gradient(var(--pale-teal), var(--white));
+  background: var(--grain), linear-gradient(var(--pale-teal), var(--white) 62%);
   border-bottom: 2px solid var(--pink);
 }
 .kit-header::before, .kit-section::before {
@@ -55,7 +55,7 @@ body {
   max-width: 620px;
   margin: -12px 0 -12px auto;
   background:
-    url(../assets/logo/lockup-en.svg) right 20px center / auto 88px no-repeat,
+    url(../assets/logo/lockup-en-arrows.svg) right 20px center / auto 78px no-repeat,
     url(../assets/shapes/rings-cluster.svg) right 196px center / 230px no-repeat;
 }
 .kit-header img { display: block; width: auto; height: 42px; }
@@ -79,7 +79,7 @@ body {
 .kit-title {
   display: inline-block;
   margin: 0;
-  font: 700 clamp(32px, 4vw, 48px)/1.2 var(--heading);
+  font: 700 clamp(28px, 2.8vw, 40px)/1.2 var(--heading);
   overflow-wrap: anywhere;
 }
 .kit-lead { margin: 8px 0 0; color: var(--muted); }
@@ -162,13 +162,20 @@ body {
   color: var(--charcoal);
   font: 400 17px var(--body);
 }
+/* 頁尾左邊放版權，右邊二選一：預設系所署名，加 is-slogan 換成英文標語。年份由 kit/year.js 更新。 */
 .kit-footer {
-  padding: 22px clamp(16px, 3vw, 44px) 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 22px clamp(24px, 3.5vw, 56px) 16px;
   background: linear-gradient(var(--pink) 0 0) left 5px / 100% 2px no-repeat,
     repeating-linear-gradient(90deg, var(--pink) 0 1px, transparent 1px 12px) top / 100% 11px no-repeat;
   color: var(--muted);
   font-size: 14px;
 }
+.kit-slogan { color: var(--teal-ink); font-family: var(--heading); font-weight: 700; }
+.kit-footer:not(.is-slogan) .kit-slogan, .kit-footer.is-slogan .kit-credit { display: none; }
 :focus-visible {
   outline: 3px solid var(--charcoal);
   outline-offset: 3px;
@@ -179,7 +186,7 @@ body {
   .kit-header img { height: 32px; }
 }
 @media (max-width: 760px) {
-  .kit-header { min-height: 68px; gap: 10px; padding-right: 12px; }
+  .kit-header { min-height: 68px; gap: 4px 10px; padding-right: 12px; }
   .kit-header img { height: 28px; }
   .kit-header::before { left: 5px; width: 10px; }
   .kit-header .kit-back { padding: 0 10px; }

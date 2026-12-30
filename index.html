@@ -70,6 +70,7 @@
       <canvas aria-label="桌牌預覽"></canvas>
       <div class="kit-empty" aria-hidden="true">請依提示修正欄位，才能預覽桌牌。</div>
       <div class="actions">
+        <p class="tip">列印前請先掃碼確認網址。</p>
         <button class="kit-button is-primary" id="print" disabled>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>列印
         </button>
@@ -79,7 +80,13 @@
       </div>
     </section>
   </main>
-  <footer class="kit-footer">展覽「亂入中 Breaking Doodles」　列印前請先掃碼確認網址。</footer>
+  <!-- 頁尾右邊預設放系所署名，加上 is-slogan 換成英文標語。 -->
+  <footer class="kit-footer">
+    <span>© <span data-year>2026</span> 亂入中 Breaking Doodles. All rights reserved.</span>
+    <span class="kit-credit">國立雲林科技大學 數位媒體設計系 · 116 級畢業製作</span>
+    <span class="kit-slogan">SKETCH. COLLIDE. CREATE.</span>
+  </footer>
+  <script type="module" src="year.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

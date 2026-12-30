@@ -79,6 +79,7 @@ npm test     # 執行檢查
 sign-maker/
 ├── sign.js              # ★ 版面、尺寸、斷行與 QR Code 定位
 ├── app.js               # ★ 快速帶入、提示、列印與下載
+├── year.js              # 頁尾年份自動顯示今年，從 doodle-brand 複製
 ├── qr.js                # 網址整理、QR 配色、圖案與繪製（從 doodle-brand/kit 複製）
 ├── qrcode.js            # QR 編碼（從 doodle-brand/kit 複製，MIT 授權）
 ├── index.html           # 頁面，含連結分享用的 meta 標籤
