@@ -99,7 +99,8 @@ legend span { margin-right: 20px; }
     box-shadow: 8px 16px 24px #41414166, 2px 7px 8px #41414180;
   }
   #size { text-wrap: balance; }
-  .actions { width: min(100%, 460px); gap: 14px; }
+  .actions { flex-wrap: wrap; width: min(100%, 460px); gap: 14px; }
+  .tip { flex: 0 0 100%; margin: 0; font-weight: 700; font-size: 15px; text-align: center; }
   .actions button { flex: 1; padding: 0 8px; }
   .actions .kit-button:disabled {
     opacity: 1;

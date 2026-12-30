@@ -60,11 +60,6 @@
     "sha256": "90ff025b797e85b66194259d0af2712417156092f8312293666ceed52b2f54cc"
   },
   {
-    "local": "assets/logo/lockup-en.svg",
-    "brand": "assets/logo/lockup-en.svg",
-    "sha256": "d566639021e14c96a511c25bc33531f0bd6df4b6eaca7a8a28bc169c49ed0cae"
-  },
-  {
     "local": "assets/shapes/bubble.svg",
     "brand": "assets/shapes/bubble.svg",
     "sha256": "b87888f591b966e5d592f0a6dba4109a4b49f2b3f1a27ce10876cad7bb822485"
@@ -83,7 +78,7 @@
   {
     "local": "styles/kit.css",
     "brand": "kit/kit.css",
-    "sha256": "57849119e15d89bad5aed23cfd6b889855bb7f64ab1ce423aee340affb93400c"
+    "sha256": "9c1cb4a2c48e27d9f3927fe7810c0073e962bc1dcc0ce6b9c0207160fd39e4b7"
   },
   {
     "local": "assets/shapes/marker-pin.svg",
@@ -104,5 +99,15 @@
     "local": "qrcode.js",
     "brand": "kit/qrcode.js",
     "sha256": "e5709ef38a3236793fa41072b618ba3515433d48aaced5a95ed8e323895a11d5"
+  },
+  {
+    "local": "assets/logo/lockup-en-arrows.svg",
+    "brand": "assets/logo/lockup-en-arrows.svg",
+    "sha256": "2aca2155237616d78651aef78bf92c60f1c429b958d0aba2cc0c14fd2114a668"
+  },
+  {
+    "local": "year.js",
+    "brand": "kit/year.js",
+    "sha256": "295986c8af59a173951ff3e41cd4f5efcc8c758b1918f79307644d9b8782f53f"
   }
 ]
