@@ -48,6 +48,12 @@ export function qrLayout(width, count) {
   return { cell, side: cell * (count + 8) };
 }
 
+// 彩蛋：作品名稱只填「乖乖」，就變成放在機器旁的守護桌牌，沒有 QR Code。
+export const isSnackSign = title => title.trim() === "乖乖";
+export const snackText = { action: "機器運作中", title: "請勿食用", description: "有乖乖在，機器要乖喔" };
+// 零食包放在原本 QR Code 的位置，座標以 2480 寬的版面計算。
+export const snackBox = { x: 675, y: 1525, width: 1130, height: 1130 * 208 / 168 };
+
 const image = path => loadImage("assets/" + path + ".svg");
 
 const heading = '700 100px "Sarasa Mono TC", sans-serif';
@@ -55,6 +61,12 @@ const body = '400 100px "GenSekiGothic TW", sans-serif';
 let artwork;
 
 export async function render(canvas, { action, title, description, href, paper, mark, color }, current) {
+  const snack = isSnackSign(title);
+  if (snack) {
+    ({ action, title, description } = snackText);
+    href = "";
+    mark = null;
+  }
   artwork ??= Promise.all([
     image("logo/wordmark-zh"), image("mascots/bezier-sticker"), image("mascots/clipdrop-sticker"),
     image("shapes/ring-dotted-pink"), image("shapes/starburst"),
@@ -62,8 +74,8 @@ export async function render(canvas, { action, title, description, href, paper, 
     artwork = null; // 網路恢復後，改一下欄位就能重試。
     throw error;
   });
-  const [[logo, bezier, clipdrop, ring, star], markImage] = await Promise.all([
-    artwork, mark ? loadImage(mark.src) : null,
+  const [[logo, bezier, clipdrop, ring, star], markImage, bag] = await Promise.all([
+    artwork, mark ? loadImage(mark.src) : null, snack ? image("mascots/snack-bag") : null,
     document.fonts.load(heading, action + title), document.fonts.load(body, description + href),
   ]);
   if (!current()) return;
@@ -76,7 +88,7 @@ export async function render(canvas, { action, title, description, href, paper, 
   const call = layout(action, heading, 1900, 350, 180);
   const name = layout(title, heading, 1660, 156, 78, true);
   const note = layout(description, body, 1870, 94, 54);
-  const link = layout(href, body, 1530, 56, 40) || layout(new URL(href).hostname, body, 1530, 56, 40);
+  const link = snack || layout(href, body, 1530, 56, 40) || layout(new URL(href).hostname, body, 1530, 56, 40);
   if (!call) return "行動語太長，請縮短。";
   if (!name) return "作品名稱太長，請縮短。";
   if (!note) return "說明太長，請縮短。";
@@ -116,6 +128,10 @@ export async function render(canvas, { action, title, description, href, paper, 
   write(call, 700);
   write(name, 1117, heading, "#fff");
   write(note, 1365, body);
+  if (snack) {
+    ctx.drawImage(bag, snackBox.x, snackBox.y, snackBox.width, snackBox.height);
+    return;
+  }
   write(link, 3130, body);
   try {
     const qr = makeQR(href, !!mark);

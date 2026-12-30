@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 208">
+  <title>要乖零食包</title>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#45c64b" stroke="#ffffff" stroke-width="10" paint-order="stroke"
+      d="M12 7l12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8
+         L150 31Q172 104 150 177L156 201
+         l-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8
+         L18 177Q-4 104 18 31Z" />
+    <g fill="none" stroke="#ffffff">
+      <path stroke-width="3.5" d="M17 30Q84 35 151 30M17 178Q84 173 151 178" />
+      <g stroke-width="5.8">
+        <path d="M29 48H76M45 48V69M60 48V69M31 57H74V69H31Z
+                 M26 79H79M47 73L37 86Q55 89 74 99M66 79Q59 97 30 99" />
+        <path d="M132 44Q117 49 94 50M88 61H141M114 48V99
+                 M103 69V91M90 76H103M89 96L103 88
+                 M125 68V90Q125 95 131 95H136Q141 95 141 88M139 72L125 80" />
+      </g>
+    </g>
+    <g id="face" fill="#414141">
+      <circle cx="48" cy="132" r="8" />
+      <circle cx="120" cy="132" r="8" />
+      <path fill="none" stroke="#414141" stroke-width="8" d="M68 141C73 159 95 159 100 141" />
+    </g>
+  </g>
+</svg>
