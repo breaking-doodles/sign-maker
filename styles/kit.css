@@ -1,4 +1,25 @@
-/* 亂入中小工具共用樣式，先載入 tokens.css。原檔在 doodle-brand/kit/kit.css，不要直接改工具裡的複製檔；各自的版面寫在 tool.css。 */
+/*
+ * 亂入中共用樣式：頁首、標題、面板、按鈕、選項、輸入框、頁尾。
+ * 原檔在 doodle-brand/kit/kit.css，不要直接改各專案裡的複製檔。
+ * 改完原檔後，到各專案執行 npm run brand:sync。
+ *
+ * 載入順序：fonts.css → tokens.css（顏色）→ kit.css（這份）→ tool.css（各專案自己的版面）。
+ *
+ * 目錄（搜尋「== 數字」可以跳過去）
+ *   1 變數        字體、圓角、陰影、顆粒質感
+ *   2 全站基本    盒模型、隱藏、頁面底色
+ *   3 頁首        .kit-header .kit-brand .kit-say .kit-back
+ *   4 標題文字    .kit-title .kit-lead .kit-section
+ *   5 區塊        .kit-panel .kit-stage .kit-empty
+ *   6 按鈕選項    .kit-button .kit-option
+ *   7 表單        .kit-label .kit-input
+ *   8 頁尾        .kit-footer .kit-credit .kit-slogan
+ *   9 鍵盤焦點    :focus-visible
+ *  10 螢幕寬度    1279、1024、760px 以下
+ *  11 無障礙設定  減少動態、高對比
+ */
+
+/* == 1 變數 == */
 :root {
   --heading: "Sarasa Mono TC", "Microsoft JhengHei", sans-serif;
   --body: "GenSekiGothic TW", "Microsoft JhengHei", sans-serif;
@@ -10,21 +31,32 @@
   --radius-md: 10px;
   /* 規範要的顆粒質感，用細雜訊疊在漸層上；圖案不限，不必放星芒或灰圓。 */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .25 0 0 0 0 .25 0 0 0 1.6 -.75'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
-  --radius: 12px;
-  --shadow: 5px 5px 0 var(--teal);
+  --radius: 12px;                    /* 面板、按鈕；選項和輸入框用小一點的 --radius-md */
+  --shadow: 5px 5px 0 var(--teal);   /* 不模糊的實色陰影，像貼紙疊在紙上 */
 }
+
+/* == 2 全站基本 == */
+/* 寬高包含內距和外框，排版時不用另外扣。 */
 *, *::before, *::after { box-sizing: border-box; }
+/* 元件設了 display 會蓋掉 hidden 屬性，這裡確保加上 hidden 一定看不到。 */
 [hidden] { display: none !important; }
 body {
   margin: 0;
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100dvh; /* 扣掉手機網址列的高度；舊瀏覽器不認得，會用上一行 */
   background: linear-gradient(var(--white), var(--mist) 55%, var(--white));
   color: var(--charcoal);
   font: 400 16px/1.5 var(--body);
 }
 
-/* 頁首：左邊白底放 Logo，中間兩隻吉祥物，Clipdrop 的對話框喊出工具名稱，右邊箭頭路牌返回。 */
+/* == 3 頁首 ==
+ * 結構：
+ *   header.kit-header
+ *     .kit-brand  Logo 兩張圖
+ *     .kit-say    Clipdrop 圖、h1.kit-title、Bezier 圖（順序不能換，尺寸和尖角靠它判斷）
+ *     a.kit-back  返回鍵，沒有上一頁就不放
+ */
+/* 左邊白底放 Logo，中間兩隻吉祥物，Clipdrop 的對話框喊出工具名稱，右邊箭頭路牌返回。 */
 .kit-header {
   position: relative;
   display: flex;
@@ -35,9 +67,10 @@ body {
   background: url(../assets/shapes/halftone.svg) center bottom / 240px auto repeat-x,
     var(--grain),
     linear-gradient(var(--pale-teal), var(--teal));
-  background-blend-mode: screen, normal, normal;
+  background-blend-mode: screen, normal, normal; /* 依序對應：網點提亮，顆粒和漸層照原樣 */
 }
 .kit-header img { display: block; flex: none; width: auto; }
+/* Logo 白底：左邊貼齊畫面，右邊兩角是半圓。 */
 .kit-brand {
   display: flex;
   flex: none;
@@ -49,9 +82,12 @@ body {
   background: var(--white);
 }
 .kit-brand img { height: 40px; }
+/* min-width: 0 讓標題太長時可以縮小換行，不會把返回鍵擠出畫面。 */
 .kit-say { display: flex; align-items: center; gap: 14px; min-width: 0; }
+/* 第一張是 Clipdrop，最後一張是 Bezier；Bezier 稍高。 */
 .kit-say img { height: 60px; }
 .kit-say img:last-child { height: 70px; }
+/* 對話框本體。 */
 .kit-say .kit-title {
   position: relative;
   margin-left: 12px;
@@ -74,7 +110,7 @@ body {
 /* 淡淡的英文塗鴉只在寬螢幕出現，放不下就不放。 */
 .kit-header::after {
   content: "";
-  order: 1;
+  order: 1; /* 排在返回鍵（order: 2）前面 */
   flex: 1 1 0;
   align-self: stretch;
   background: url(../assets/logo/lockup-en-arrows.svg) right center / auto 112px no-repeat;
@@ -85,12 +121,13 @@ body {
   --sign: 44px;
   position: relative;
   order: 2;
-  margin-left: auto;
+  margin-left: auto; /* 推到最右邊 */
   display: inline-flex;
   flex: none;
   align-items: center;
   height: 44px;
   padding: 0 24px 0 31px;
+  /* 牌面用兩層底色疊出：白色在上，上下各少 2px，露出下層炭灰當外框。 */
   background: linear-gradient(var(--white) 0 0) 22px center / calc(100% - 30px) calc(var(--sign) - 4px) no-repeat,
     linear-gradient(var(--charcoal) 0 0) 22px center / calc(100% - 30px) var(--sign) no-repeat;
   color: var(--charcoal);
@@ -98,6 +135,7 @@ body {
   text-decoration: none;
   white-space: nowrap;
 }
+/* before 是青色箭頭，after 是粉紅尾巴，高度都跟著 --sign。 */
 .kit-back::before, .kit-back::after {
   content: "";
   position: absolute;
@@ -111,15 +149,19 @@ body {
 }
 .kit-back::after { right: 0; width: 10px; border: 2px solid var(--charcoal); background: var(--pink); }
 .kit-back:hover { text-decoration: underline; }
+
+/* == 4 標題文字 == */
+/* 頁面主標題；放在 .kit-say 裡會變成對話框。 */
 .kit-title {
   display: inline-block;
   margin: 0;
   font: 700 clamp(28px, 2.8vw, 40px)/1.2 var(--heading);
   overflow-wrap: anywhere;
 }
+/* 標題下面的一句說明。 */
 .kit-lead { margin: 8px 0 0; color: var(--muted); }
 
-/* 桌牌與拼貼的章節標題加 kit-section，定位標沿左側對齊。 */
+/* 章節標題加 kit-section，左側會出現定位標和一條粉紅直線。 */
 .kit-section {
   position: relative;
   margin: 0;
@@ -136,9 +178,12 @@ body {
   background: url(../assets/shapes/marker-pin.svg) top center / contain no-repeat,
     linear-gradient(var(--pink) 0 0) center / 2px 100% no-repeat;
 }
+
+/* == 5 區塊 == */
+/* 白底細框，放設定或表單。內距由各專案自己設。 */
 .kit-panel { background: var(--white); border: 1px solid var(--grey); border-radius: var(--radius); }
 
-/* 網點只提亮舞台底部，保留中央操作區。 */
+/* 青色大舞台，放主要畫面或首頁主視覺。網點只提亮底部，保留中央操作區。 */
 .kit-stage {
   color: var(--charcoal);
   border-radius: var(--radius);
@@ -149,7 +194,7 @@ body {
 }
 .kit-stage .kit-lead { color: inherit; }
 
-/* 合照與拼貼等待選檔時，在 kit-stage 內用 kit-empty 包住插圖、提示和按鈕。 */
+/* 還沒有內容時的置中排列，和 kit-stage 一起用，包住插圖、提示和按鈕。 */
 .kit-empty {
   display: grid;
   justify-items: center;
@@ -158,16 +203,21 @@ body {
   padding: clamp(24px, 5vw, 72px) 16px;
   text-align: center;
 }
+
+/* == 6 按鈕選項 ==
+ * .kit-button 執行動作，最重要的那顆加 is-primary。
+ * .kit-option 是選擇項目：用按鈕時設 aria-pressed="true"，或用 label 包住 input，選中樣式會自動出現。
+ */
 .kit-button, .kit-option {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-width: 44px;
+  min-width: 44px; /* 手指容易按到的最小尺寸 */
   background: var(--white);
   color: var(--charcoal);
   cursor: pointer;
-  touch-action: manipulation;
+  touch-action: manipulation; /* 連點時不會放大畫面 */
 }
 .kit-button {
   min-height: 52px;
@@ -179,8 +229,10 @@ body {
 }
 .kit-button.is-primary { background: var(--teal); box-shadow: 4px 4px 0 var(--charcoal); }
 .kit-button:hover:not(:disabled) { background: var(--pale-teal); }
+/* 舞台本身是青色，主要按鈕改用炭灰才看得清楚。 */
 .kit-stage .kit-button.is-primary { background: var(--charcoal); color: var(--white); box-shadow: none; }
 .kit-stage .kit-button.is-primary:hover:not(:disabled) { background: var(--muted); }
+/* 按下去往右下移並收起陰影，像真的被壓下去。 */
 .kit-button:active { transform: translate(2px, 2px); box-shadow: none; }
 .kit-button:disabled { opacity: .5; cursor: not-allowed; }
 .kit-option {
@@ -191,11 +243,14 @@ body {
   font: 700 16px var(--body);
 }
 .kit-option:hover { border-color: var(--charcoal); }
+/* 內側陰影讓外框看起來變粗，但不改變尺寸，選取時版面不會跳動。 */
 .kit-option[aria-pressed="true"], .kit-option:has(input:checked) {
   border-color: var(--teal-ink);
   background: color-mix(in srgb, var(--teal) 20%, var(--white));
   box-shadow: inset 0 0 0 1.5px var(--teal-ink);
 }
+
+/* == 7 表單 == */
 .kit-label { font: 700 17px/1.4 var(--body); }
 .kit-input {
   width: 100%;
@@ -207,28 +262,39 @@ body {
   color: var(--charcoal);
   font: 400 17px var(--body);
 }
-/* 頁尾左邊放版權，右邊二選一：預設系所署名，加 is-slogan 換成英文標語。年份由 kit/year.js 更新。 */
+
+/* == 8 頁尾 == */
+/* 左邊放版權，右邊二選一：預設系所署名，加 is-slogan 換成英文標語。年份由 kit/year.js 更新。 */
 .kit-footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 24px;
   padding: 22px clamp(24px, 3.5vw, 56px) 16px;
+  /* 上緣的粉紅刻度尺：一條橫線，加上每 12px 一根短線。 */
   background: linear-gradient(var(--pink) 0 0) left 5px / 100% 2px no-repeat,
     repeating-linear-gradient(90deg, var(--pink) 0 1px, transparent 1px 12px) top / 100% 11px no-repeat;
   color: var(--muted);
   font-size: 14px;
 }
 .kit-slogan { color: var(--teal-ink); font-family: var(--heading); font-weight: 700; }
+/* 兩種署名都寫在 HTML，這裡只顯示其中一種。 */
 .kit-footer:not(.is-slogan) .kit-slogan, .kit-footer.is-slogan .kit-credit { display: none; }
+
+/* == 9 鍵盤焦點 == */
+/* 炭灰外框加白色內圈，深色和淺色背景都看得到。!important 避免被元件自己的陰影蓋掉。 */
 :focus-visible {
   outline: 3px solid var(--charcoal);
   outline-offset: 3px;
   box-shadow: 0 0 0 3px var(--white) !important;
 }
+
+/* == 10 螢幕寬度 == */
+/* 筆電以下：收起英文塗鴉。 */
 @media (max-width: 1279px) {
   .kit-header::after { display: none; }
 }
+/* 平板：頁首整體縮小，仍然一行。 */
 @media (max-width: 1024px) {
   .kit-header { gap: 0 12px; }
   .kit-brand { gap: 10px; padding: 0 18px 0 20px; }
@@ -249,10 +315,14 @@ body {
   .kit-say img:last-child { height: 40px; }
   .kit-say .kit-title { margin-left: 10px; padding: 3px 14px 4px; border-width: 2.5px; font-size: clamp(20px, 5.9vw, 23px); }
 }
+
+/* == 11 無障礙設定 == */
+/* 使用者在系統設定「減少動態」時，關掉所有動畫。 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .kit-button:active { transform: none; }
 }
+/* Windows 高對比模式會拿掉背景色和陰影，改用外框表示選取和邊界。 */
 @media (forced-colors: active) {
   :focus-visible { outline-color: Highlight; }
   .kit-option:is([aria-pressed="true"], :has(input:checked)) { border: 3px double Highlight; }
