@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 桌牌設定和預覽共用這一頁。app.js 處理操作，styles/tool.css 負責螢幕和列印版面。 -->
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
@@ -56,6 +57,7 @@
         <label class="field kit-label" for="url">網址（必填）<input class="kit-input" id="url" inputmode="url" spellcheck="false" placeholder="example.com" required></label>
         <fieldset class="choices">
           <legend class="kit-label">中間圖案</legend>
+          <!-- 圖案、配色和紙張的容器先留空，app.js 會依照 qr.js 和 sign.js 的資料加入選項。 -->
           <div id="marks"></div>
         </fieldset>
         <fieldset class="choices">
@@ -67,6 +69,7 @@
         <legend class="kit-section"><span>03</span>紙張尺寸</legend>
         <div id="paper" class="paper"></div>
       </fieldset>
+      <!-- 沒有錯誤時，段落裡連空白都不要放。tool.css 靠 :empty 判斷要不要顯示提示。 -->
       <p class="error" role="status"></p>
     </section>
     <section class="preview kit-stage" aria-label="即時預覽">

@@ -1,3 +1,4 @@
+/* index.html 的桌牌工作區。共用元件沿用 kit.css，這裡設定欄位、預覽和列印版面。 */
 .tool {
   display: grid;
   grid-template-columns: minmax(360px, 34%) minmax(0, 1fr);
@@ -6,6 +7,7 @@
   max-width: 1680px;
   margin: auto;
 }
+/* 設定區和快速帶入 */
 .panel { padding: 22px clamp(16px, 2vw, 32px); }
 fieldset { min-width: 0; margin: 0; padding: 0; border: none; }
 fieldset + fieldset { margin-top: 24px; }
@@ -20,6 +22,7 @@ legend span { margin-right: 20px; }
 .field + .field { margin-top: 12px; }
 .kit-input { margin-top: 5px; }
 .kit-input[aria-invalid=true] { border: 2px solid var(--pink); }
+/* QR Code 和紙張選項。色票中間是方格顏色，外框是底色。 */
 .choices { margin-top: 12px; }
 .choices legend { margin-bottom: 5px; }
 .choices div, .paper {
@@ -50,6 +53,7 @@ legend span { margin-right: 20px; }
       text-wrap: balance;
     }
   }
+  /* 螢幕上的背景裝飾放在畫布外，不會出現在下載的 PNG 裡。 */
   .preview::before, .preview::after {
     content: "";
     position: absolute;
@@ -65,6 +69,7 @@ legend span { margin-right: 20px; }
     background: url(../assets/shapes/rings-cluster.svg) right -100px bottom / 450px auto no-repeat;
     filter: brightness(0) invert(1);
   }
+  /* 預覽分成資訊、紙張和操作三列。捲動左側設定時，預覽會停在靠近視窗頂端的位置。 */
   .preview {
     position: sticky;
     grid-template-columns: minmax(0, 1fr);
@@ -88,6 +93,7 @@ legend span { margin-right: 20px; }
     font: 700 16px var(--heading);
   }
   h2 { margin: 0; font-size: 21px; }
+  /* app.js 用紙寬除以 A4 寬度得到比例。螢幕上把紙寬限制在基準寬度的 60% 到 100%。 */
   canvas {
     grid-area: 2 / 1;
     --sheet: min(100%, max(260px, (100dvh - 302px) * .704));
@@ -99,6 +105,7 @@ legend span { margin-right: 20px; }
     box-shadow: 8px 16px 24px #41414166, 2px 7px 8px #41414180;
   }
   #size { text-wrap: balance; }
+  /* 列印和下載按鈕。掃碼提醒獨占一列。 */
   .actions { flex-wrap: wrap; width: min(100%, 460px); gap: 14px; }
   .tip { flex: 0 0 100%; margin: 0; font-weight: 700; font-size: 15px; text-align: center; }
   .actions button { flex: 1; padding: 0 8px; }
@@ -111,10 +118,12 @@ legend span { margin-right: 20px; }
   .actions svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 }
 @media screen {
+  /* 紙張選項。尺寸跨兩欄，排在單選鈕和紙名下方。 */
   .paper label { text-align: center; display: grid; grid-template-columns: auto auto; gap: 2px 8px; padding: 6px; }
   .paper input { justify-self: end; }
   .paper small { grid-column: span 2; }
 }
+/* 窄螢幕改成單欄，把預覽移到設定前面，跟著頁面一起捲動。 */
 @media screen and (max-width: 820px) {
   .tool { grid-template-columns: minmax(0, 1fr); max-width: 620px; gap: 16px; padding-top: 16px; }
   .preview { position: relative; top: auto; isolation: isolate; grid-row: 1; min-height: auto; padding: 16px; gap: 22px; }
@@ -125,6 +134,7 @@ legend span { margin-right: 20px; }
   .actions button { gap: 6px; font-size: 16px; }
   #download { flex: 1.4; }
 }
+/* 小螢幕把快速帶入按鈕移到第二列。 */
 @media screen and (max-width: 380px) {
   .presets { display: grid; grid-template-columns: 1fr 1.2fr; }
   .presets button { grid-row: 2; }
@@ -132,6 +142,7 @@ legend span { margin-right: 20px; }
   h2 { font-size: 18px; }
   .error { text-wrap: balance; }
 }
+/* 列印只留畫布，鋪滿 app.js 指定的紙張。重畫期間先隱藏畫布，避免印到舊圖。 */
 @media print {
   .kit-header, .panel, .info, .actions, .kit-footer { display: none; }
   body, .tool, .preview { display: block; min-height: 0; width: 100%; max-width: none; margin: 0; padding: 0; background: white; }
