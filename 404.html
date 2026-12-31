@@ -236,6 +236,40 @@
         .runner { display: none; }
         .mascot.bezier, .mascot.clipdrop, .bezier .leg-a, .bezier .leg-b { animation: none; }
       }
+      /* 乖乖彩蛋：點「404」中間的 0，變成零食包被兩隻吉祥物吃掉，再點一次復原。只用 CSS，不需要程式。 */
+      .snack-toggle { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+      .snack-zero { position: relative; display: inline-block; border-radius: 12px; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+      .snack-toggle:focus-visible ~ .stage .snack-zero { outline: 3px solid #006f73; outline-offset: 2px; }
+      .snack-bag { position: absolute; left: 50%; top: 50%; display: none; width: auto; height: 0.72em; overflow: visible; transform: translate(-50%, -50%); }
+      .snack-title { display: none; }
+      .snack-toggle:checked ~ .snack-title { display: block; }
+      .snack-toggle:checked ~ h1:not(.snack-title) { display: none; }
+      .snack-toggle:checked ~ .stage .snack-zero > span { opacity: 0; }
+      .snack-toggle:checked ~ .stage .snack-bag { display: block; }
+      .snack-toggle:checked ~ .stage .mascot.bezier { --snack-x: 105%; position: relative; z-index: 1; animation: gentle-bob 2.8s ease-in-out infinite alternate, snack-chomp 0.6s ease-in-out 0.4s 3; }
+      .snack-toggle:checked ~ .stage .mascot.clipdrop { --snack-x: -72%; position: relative; z-index: 1; animation: gentle-bob 2.8s ease-in-out infinite alternate-reverse, snack-chomp 0.6s ease-in-out 0.7s 3; }
+      .snack-full { transform-box: fill-box; transform-origin: center; animation: snack-pop 0.35s ease-out both, snack-gone 0.01s 2.3s forwards; }
+      .snack-bite { animation: snack-show 0.01s 0.7s both; }
+      .snack-bite:nth-child(2) { animation-delay: 1s; }
+      .snack-bite:nth-child(3) { animation-delay: 1.3s; }
+      .snack-bite:nth-child(4) { animation-delay: 1.6s; }
+      .snack-bite:nth-child(5) { animation-delay: 1.9s; }
+      .snack-empty { transform-box: fill-box; transform-origin: center bottom; animation: snack-drop 0.35s ease-out 2.3s both; }
+      @keyframes snack-pop { from { opacity: 0; transform: scale(0.4); } 70% { transform: scale(1.12); } }
+      @keyframes snack-gone { to { opacity: 0; } }
+      @keyframes snack-show { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes snack-drop { from { opacity: 0; transform: translateY(-30%) rotate(-8deg); } 60% { opacity: 1; transform: scaleY(0.86); } }
+      @keyframes snack-chomp { 50% { translate: var(--snack-x) var(--snack-y, -12%); } }
+      /* 窄螢幕的 Clipdrop 會排到下一行，改成往上跳。 */
+      @media (max-width: 420px) {
+        .snack-toggle:checked ~ .stage .mascot.clipdrop { --snack-x: -4%; --snack-y: -75%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .snack-toggle:checked ~ .stage .mascot.bezier,
+        .snack-toggle:checked ~ .stage .mascot.clipdrop,
+        .snack-empty { animation: none; }
+        .snack-full { display: none; }
+      }
     </style>
   </head>
   <body>
@@ -264,6 +298,8 @@
         </svg>
       </div>
 
+      <!-- 乖乖彩蛋的開關：平常看不到，用下面 0 的 label 或鍵盤切換。 -->
+      <input class="snack-toggle" id="snack-404" type="checkbox" aria-label="把中間的 0 換成乖乖" />
       <div class="stage">
         <svg class="mascot bezier" viewBox="0 0 170 148" width="170" height="148" role="img" aria-label="Bezier">
           <g fill="none" stroke="#40c2c2" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
@@ -278,7 +314,38 @@
           </g>
         </svg>
 
-        <p class="code" aria-label="錯誤代碼 404">4<span>0</span>4</p>
+        <p class="code" aria-label="錯誤代碼 404">4<label class="snack-zero" for="snack-404"><span>0</span>
+          <svg class="snack-bag" viewBox="0 0 168 208" aria-hidden="true">
+            <clipPath id="snack-clip"><path d="M12 7l12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8L150 31Q172 104 150 177L156 201l-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8L18 177Q-4 104 18 31Z" /></clipPath>
+            <g class="snack-full" stroke-linecap="round" stroke-linejoin="round">
+              <path fill="#45c64b" d="M12 7l12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8L150 31Q172 104 150 177L156 201l-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8L18 177Q-4 104 18 31Z" />
+              <g fill="none" stroke="#ffffff">
+                <path stroke-width="3.5" d="M17 30Q84 35 151 30M17 178Q84 173 151 178" />
+                <path stroke-width="5.8" d="M29 48H76M45 48V69M60 48V69M31 57H74V69H31ZM26 79H79M47 73L37 86Q55 89 74 99M66 79Q59 97 30 99" />
+                <path stroke-width="5.8" d="M132 44Q117 49 94 50M88 61H141M114 48V99M103 69V91M90 76H103M89 96L103 88M125 68V90Q125 95 131 95H136Q141 95 141 88M139 72L125 80" />
+              </g>
+              <g fill="#414141">
+                <circle cx="48" cy="132" r="8" />
+                <circle cx="120" cy="132" r="8" />
+                <path fill="none" stroke="#414141" stroke-width="8" d="M68 141C73 159 95 159 100 141" />
+              </g>
+              <g fill="#ffffff" clip-path="url(#snack-clip)">
+                <path class="snack-bite" d="M-20 20h50q14 12 4 26 16 10 4 28 8 18-10 24H-20Z" />
+                <path class="snack-bite" d="M190 6h-54q-14 12-4 28-16 12-2 30-6 20 14 24h46Z" />
+                <path class="snack-bite" d="M-20 90h60q16 10 6 28 14 14 0 30 4 20-16 24H-20Z" />
+                <path class="snack-bite" d="M190 80h-70q-16 14-4 30-16 14-2 32-4 22 18 26h58Z" />
+                <path class="snack-bite" d="M20-10h120v84q-14 14-28 2-14 16-30 2-16 14-30 0-18 8-32-8Z" />
+              </g>
+            </g>
+            <g class="snack-empty" stroke-linecap="round" stroke-linejoin="round">
+              <path fill="#2f8f36" d="M20 122Q84 96 148 122L140 142H28Z" />
+              <path fill="#45c64b" d="M14 126l14 12 14-14 14 14 14-12 14 14 14-14 14 12 14-14 14 14 14-12Q162 152 150 180L156 201l-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8L18 180Q6 152 14 126Z" />
+              <path fill="none" stroke="#ffffff" stroke-width="3.5" d="M18 181Q84 176 150 181" />
+              <path fill="none" stroke="#414141" stroke-width="7" d="M42 148l12 10M54 148l-12 10M114 148l12 10M126 148l-12 10M72 168Q84 156 96 168" />
+              <path fill="#45c64b" d="M-14 192l12-6 4 12ZM176 184l12 6-10 8ZM170 158l8 2-4 8Z" />
+            </g>
+          </svg>
+        </label>4</p>
 
         <svg class="mascot clipdrop" viewBox="0 0 275 124" width="275" height="124" role="img" aria-label="Clipdrop">
           <path d="M16.5 28.2 40 41.1M13 70.6l24-6.5M129.3 84v19.8l-13.7 3.1M155.9 84v23l16 3.3" fill="none" stroke="#e35097" stroke-width="10" stroke-linecap="round" />
@@ -293,6 +360,7 @@
 
       <div class="kicker"><i aria-hidden="true"></i><span>SKETCH. COLLIDE. CREATE.</span></div>
       <h1>這個頁面被塗鴉亂入帶走了</h1>
+      <h1 class="snack-title">有人把乖乖吃掉了，所以頁面不見了</h1>
       <p class="desc">找不到你造訪的網址，可能是連結有誤或頁面已移動。其他網址都在入口網站裡。</p>
 
       <div class="actions">
