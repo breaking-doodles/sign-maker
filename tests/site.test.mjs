@@ -31,3 +31,14 @@ test("分享標籤和 1200 × 630 預覽圖都在", () => {
   assert.equal(png.readUInt32BE(16), 1200);
   assert.equal(png.readUInt32BE(20), 630);
 });
+
+// 共用樣式每天自動同步並上線，新版多用一張圖而這裡沒有時，要在部署前擋下來。
+test("樣式引用的圖片和字體都存在", () => {
+  for (const css of ["styles/kit.css", "styles/tool.css"]) {
+    const base = new URL(`../${css}`, import.meta.url);
+    for (const [, ref] of readFileSync(base, "utf8").matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
+      if (ref.startsWith("data:") || ref.startsWith("%23")) continue; // 寫在樣式裡的圖
+      assert.ok(existsSync(new URL(ref, base)), `${css}：${ref}`);
+    }
+  }
+});
