@@ -1,3 +1,4 @@
+// 串接 index.html 的表單和預覽。用 qr.js 整理網址，再交給 sign.js 畫出列印和下載共用的桌牌。
 import { normalizeUrl, qrMarks, qrColors } from "./qr.js";
 import { isSnackSign, papers, render, snackText } from "./sign.js";
 
@@ -9,6 +10,7 @@ const scanTip = tip.textContent;
 const page = document.createElement("style");
 document.head.append(page);
 
+// group 同時是容器的 id 和單選按鈕的群組名稱。選項的鍵就是之後查資料用的值。
 function addOptions(group, options, initial) {
   for (const [key, option] of Object.entries(options)) {
     const label = document.createElement("label");
@@ -46,6 +48,7 @@ addOptions("marks", { none: { name: "不放" }, ...qrMarks }, "none");
 addOptions("colors", qrColors, "black");
 const selected = group => document.querySelector("input[name=" + group + "]:checked").value;
 
+// 每次輸入都拿一個新編號。等圖案和字型載好後，只有最新的一次能畫圖或更新按鈕。
 let revision = 0;
 async function update() {
   const ticket = ++revision;
@@ -61,6 +64,7 @@ async function update() {
   const p = papers[paper];
   canvas.style.setProperty("--ratio", p.mmWidth / papers.A4.mmWidth);
   get("size").textContent = `${p.name} · ${dimensions(p)} · ${p.width} × ${p.height} px · ${p.dpi} dpi`;
+  // 直接指定公釐尺寸，避免列印時把日規 B4、B5 當成 ISO 規格。
   page.textContent = `@page { size: ${p.mmWidth}mm ${p.mmHeight}mm; margin: 0 }`;
   get("print").disabled = get("download").disabled = true;
   canvas.setAttribute("aria-busy", "true");
@@ -81,6 +85,7 @@ async function update() {
   if (message) {
     error.textContent = message;
     canvas.setAttribute("aria-label", message);
+    // 上次畫圖可能縮放或平移過。先還原座標，才能清掉整張舊圖。
     canvas.getContext("2d").resetTransform();
     canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
     return;
@@ -94,6 +99,7 @@ function preset(action, title, description, url) {
   get("title").value = title;
   get("description").value = description;
   get("url").value = url;
+  // 程式填入欄位不會觸發 input 事件，四欄填完要主動更新一次。
   update();
 }
 
@@ -117,6 +123,7 @@ get("download").onclick = () => {
 };
 get("wall").click();
 
+// 回傳標好列印解析度的新 PNG，保留原本的像素資料。
 async function printDensity(blob, dpi) {
   // pHYs 以每公尺像素數標示兩軸解析度，CRC 涵蓋區塊名稱和資料。
   const density = new Uint8Array(21);
@@ -134,11 +141,13 @@ async function printDensity(blob, dpi) {
   }
   view.setUint32(17, ~crc);
   const data = new DataView(await blob.arrayBuffer());
+  // 跳過 PNG 檔頭的 8 位元組和第一個區塊 IHDR 的 25 位元組。
   let offset = 33;
   while (data.getUint32(offset + 4) !== 0x49444154) { // IDAT 前可能已有 pHYs，避免重複。
     if (data.getUint32(offset + 4) === 0x70485973) {
       return new Blob([blob.slice(0, offset), density, blob.slice(offset + 21)], { type: blob.type });
     }
+    // 區塊長度只算資料，還要加上長度、名稱和 CRC 各 4 位元組。
     offset += data.getUint32(offset) + 12;
   }
   return new Blob([blob.slice(0, offset), density, blob.slice(offset)], { type: blob.type });
